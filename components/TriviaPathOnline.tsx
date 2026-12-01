@@ -37,6 +37,14 @@ type PathView = {
 };
 type Api = { error?: string; code?: string; token?: string; view?: PathView; message?: string };
 
+const readApi = async (res: Response): Promise<Api> => {
+  try {
+    return (await res.json()) as Api;
+  } catch {
+    return { error: "The server sent an invalid response, please try again." };
+  }
+};
+
 const POLL_MS = 1000;
 const DOTS: Record<Side, string> = { p1: "bg-accent", p2: "bg-warning" };
 
@@ -67,7 +75,7 @@ export default function TriviaPathOnline({ comp, code }: { comp: Competition; co
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ action: "join", code }),
           });
-          const data = (await res.json()) as Api;
+          const data = await readApi(res);
           if (!res.ok || !data.token) throw new Error(data.error ?? "Could not join this game");
           stored = data.token;
           localStorage.setItem(key, stored);
@@ -88,11 +96,12 @@ export default function TriviaPathOnline({ comp, code }: { comp: Competition; co
     const load = async () => {
       try {
         const res = await fetch(`/api/game/trivia-path?code=${code}&token=${token}`, { cache: "no-store" });
-        const data = (await res.json()) as Api;
+        const data = await readApi(res);
         if (cancelled) return;
         if (!res.ok || !data.view) throw new Error(data.error ?? "Could not load the game");
         setView(data.view);
         setReceivedAt(Date.now());
+        setError(null);
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : "Could not load the game");
       }
@@ -111,7 +120,7 @@ export default function TriviaPathOnline({ comp, code }: { comp: Competition; co
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code, token, ...payload }),
     });
-    const data = (await res.json()) as Api;
+    const data = await readApi(res);
     if (!res.ok) throw new Error(data.error ?? "Something went wrong");
     if (data.view) {
       setView(data.view);

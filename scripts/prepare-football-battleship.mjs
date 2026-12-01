@@ -27,6 +27,19 @@ const random = () => {
 const shuffle = (items) => items.map((value) => ({ value, rank: random() }))
   .sort((a, b) => a.rank - b.rank).map(({ value }) => value);
 const intersect = (first, second) => first.filter((id) => second.has(id));
+const MIN_ANSWERS = Number(process.env.MINA ?? 2);
+const VARIANTS = 12;
+const squadOf = (clue) => ["manager", "teammate"].includes(clue.kind) ? clue.label.match(/\(([^)]*)\)\s*$/)?.[1] : undefined;
+// Two clues are redundant when they describe the same squad or when most of the smaller set sits inside the other.
+const redundant = (a, b) => {
+  if (a.identity === b.identity) return true;
+  if (squadLimit(ratioLimit) && squadOf(a) && squadOf(a) === squadOf(b)) return true;
+  const shared = intersect(a.members, b.set).length;
+  return shared / Math.min(a.members.length, b.members.length) >= ratioLimit;
+};
+let ratioLimit = 0.85;
+const LEVELS = [[2, 0.85], [1, 0.85], [1, 0.97], [1, 2]];
+const squadLimit = (limit) => limit <= 1;
 const kinds = ["club", "nation", "award", "trophy", "manager", "teammate"];
 const kindOf = (clue) => {
   if (/\b(?:OR|AND)\b/.test(clue.label)) return null;
@@ -80,15 +93,34 @@ function candidates(comp, prepared) {
 }
 
 const competitions = {};
+const independentCount = (items) => {
+  const chosen = [];
+  for (const item of items) if (!chosen.some((other) => redundantAt(item, other))) chosen.push(item);
+  return chosen.length;
+};
+let redundantAt = () => false;
 for (const [comp, prepared] of Object.entries(source.competitions)) {
   const pool = candidates(comp, prepared);
-  const compatible = pool.map((row) => pool.map((column, index) =>
-    row.identity !== column.identity && row.members.some((id) => column.set.has(id)) ? index : -1,
-  ).filter((index) => index >= 0));
+  const redundantMemo = new Map();
+  redundantAt = (a, b) => {
+    const key = a < b ? a * 10000 + b : b * 10000 + a;
+    if (!redundantMemo.has(key)) redundantMemo.set(key, redundant(pool[a], pool[b]));
+    return redundantMemo.get(key);
+  };
   const variants = [];
-  const signatures = new Set();
   const covered = new Set();
-  for (let attempt = 0; attempt < 12000 && (variants.length < 8 || covered.size < kinds.length); attempt += 1) {
+  let minAnswers = MIN_ANSWERS;
+  for (const [level, limit] of LEVELS) {
+  if (variants.length >= 8) break;
+  minAnswers = level;
+  ratioLimit = limit;
+  redundantMemo.clear();
+  variants.length = 0;
+  const compatible = pool.map((row) => pool.map((column, index) =>
+    !redundant(row, column) && intersect(row.members, column.set).length >= minAnswers ? index : -1,
+  ).filter((index) => index >= 0));
+  const signatures = new Set();
+  for (let attempt = 0; attempt < 12000 && variants.length < VARIANTS; attempt += 1) {
     const rows = [];
     let columns = pool.map((_, index) => index);
     const missing = kinds.filter((kind) => !covered.has(kind));
@@ -97,31 +129,40 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
     const seedNation = order.find((index) => pool[index].kind === "nation" && compatible[index].length >= 8);
     const priority = (index) => index === seedNation ? 2 : pool[index].kind === desired ? 1 : 0;
     order.sort((a, b) => priority(b) - priority(a));
-    for (const row of order) {
-      if (columns.length < 8) break;
-      const allowed = new Set(compatible[row]);
-      const next = columns.filter((index) => allowed.has(index) && !rows.includes(index));
-      if (next.length < 8 || next.filter((index) => !rows.includes(index) && index !== row).length < 8) continue;
-      rows.push(row);
-      columns = next.filter((index) => index !== row);
-      if (rows.length === 8) break;
+    for (let step = 0; step < 8; step += 1) {
+      const options = [];
+      for (const row of order) {
+        if (rows.includes(row) || rows.some((other) => redundant(pool[row], pool[other]))) continue;
+        const allowed = new Set(compatible[row]);
+        const next = columns.filter((index) => allowed.has(index) && index !== row);
+        if (next.length >= 8 && independentCount(next) >= 8) options.push({ row, next });
+      }
+      if (!options.length) break;
+      let choice;
+      if (step === 0) choice = options.sort((a, b) => priority(b.row) - priority(a.row))[0];
+      else choice = options.map((option) => ({ option, score: option.next.length * (0.4 + random()) }))
+        .sort((a, b) => b.score - a.score)[0].option;
+      rows.push(choice.row);
+      columns = choice.next.filter((index) => !rows.includes(index));
     }
     if (rows.length !== 8) continue;
     const usedKinds = new Set(rows.map((index) => pool[index].kind));
     const picked = [];
+    const fits = (index) => !picked.some((other) => redundant(pool[index], pool[other]));
     for (const index of shuffle(columns)) {
-      if (!usedKinds.has(pool[index].kind)) {
+      if (!usedKinds.has(pool[index].kind) && fits(index)) {
         picked.push(index);
         usedKinds.add(pool[index].kind);
       }
     }
     for (const index of shuffle(columns)) {
       if (picked.length === 8) break;
-      if (!picked.includes(index)) picked.push(index);
+      if (!picked.includes(index) && fits(index)) picked.push(index);
     }
-    if (picked.length !== 8 || !usedKinds.has(desired) || !usedKinds.has("club") || !usedKinds.has("nation") || usedKinds.size < 4) continue;
+    if (picked.length !== 8 || !usedKinds.has("club") || !usedKinds.has("nation") || usedKinds.size < 4) continue;
+    if (attempt < 6000 && !usedKinds.has(desired)) continue;
     const answers = rows.flatMap((row) => picked.map((column) => intersect(pool[row].members, pool[column].set)));
-    if (!answers.every((cell) => cell.length >= 1)) continue;
+    if (!answers.every((cell) => cell.length >= minAnswers)) continue;
     const signature = [...rows].sort((a, b) => a - b).join(",") + ":" + [...picked].sort((a, b) => a - b).join(",");
     if (signatures.has(signature)) continue;
     signatures.add(signature);
@@ -132,9 +173,11 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
     variants.push({ rows: rows.map(clue), columns: picked.map(clue), answers });
     usedKinds.forEach((kind) => covered.add(kind));
   }
-  if (variants.length < 8 || covered.size < kinds.length) {
+  }
+  if (variants.length < 8) {
     throw new Error(`Could not prepare mixed ${comp} boards (${variants.length}; categories ${[...covered]})`);
   }
+  console.log(`${comp}: ${variants.length} boards, >=${minAnswers} answers per square, overlap limit ${ratioLimit}`);
   competitions[comp] = [...previous.competitions[comp].slice(0, legacyVariantCount), ...variants];
 }
 const content = JSON.stringify({ legacyVariantCount, awardsCheckedAt: awardSource.checkedAt, names, competitions }) + "\n";

@@ -83,7 +83,7 @@ function TriviaClient() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "create", comp }),
       });
-      const data = (await res.json()) as { error?: string; code?: string; token?: string };
+      const data = (await res.json().catch(() => ({ error: "The server sent an invalid response, please try again." }))) as { error?: string; code?: string; token?: string };
       if (!res.ok || !data.code || !data.token) throw new Error(data.error ?? "Could not create the game");
       localStorage.setItem(`pltrivia:${data.code}`, data.token);
       router.push(`/game/trivia-path?code=${data.code}&comp=${comp}`);

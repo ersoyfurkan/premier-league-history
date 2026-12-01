@@ -584,15 +584,17 @@ export function triviaAnswerType(category: { noun: string }): TriviaAnswerType {
   return "player";
 }
 
-const searchEntries = new Map<TriviaAnswerType, TriviaEntry[]>();
-function entriesForSearch(type: TriviaAnswerType): TriviaEntry[] {
+const searchEntries = new Map<TriviaAnswerType, { name: string; keys: string[] }[]>();
+function entriesForSearch(type: TriviaAnswerType) {
   const cached = searchEntries.get(type);
   if (cached) return cached;
   const entries = Object.values(STATIC).flat().filter((category) => triviaAnswerType(category) === type).flatMap((category) => category.entries);
   if (type === "club") entries.push(...Object.values(DUEL_CLUBS).flat().map((club) => e(club.label, ...(CLUB_ALIASES[club.key] ?? []))));
   if (type === "nation") entries.push(...Object.values(NATION_INFO).map(([name]) => e(name)));
   if (type === "stadium") entries.push(...STADIUM_COUNTRIES.flatMap((country) => country.stadiums));
-  const unique = uniqueTriviaEntries(entries);
+  const unique = uniqueTriviaEntries(entries).map((entry) => ({
+    name: entry.name, keys: [entry.name, ...entry.aliases].map((n) => normalizeFootballPlayerName(n)),
+  }));
   searchEntries.set(type, unique);
   return unique;
 }
@@ -604,7 +606,7 @@ export function suggestTrivia(comp: Competition, query: string, type: TriviaAnsw
   const names = new Set(type === "player" ? searchDuelPlayers(comp, query, limit) : []);
   for (const entry of entriesForSearch(type)) {
     if (names.size >= limit * 2) break;
-    if ([entry.name, ...entry.aliases].some((n) => normalizeFootballPlayerName(n).includes(q))) names.add(entry.name);
+    if (entry.keys.some((key) => key.includes(q))) names.add(entry.name);
   }
   return [...names].slice(0, limit);
 }

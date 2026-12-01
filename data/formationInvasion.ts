@@ -9,6 +9,15 @@ import { EXTRA_FORWARD_QUESTIONS } from "@/data/formationInvasionForwardsExtra";
 import { EXTRA_DEFENDER_QUESTIONS } from "@/data/formationInvasionDefendersExtra";
 import { EXTRA_MIDFIELDER_QUESTIONS } from "@/data/formationInvasionMidfieldersExtra";
 
+import { withInitialClue } from "@/data/formationLetterClue";
+import { MORE_QUESTIONS_A } from "@/data/formationInvasionMoreA";
+import { MORE_QUESTIONS_B } from "@/data/formationInvasionMoreB";
+import { MORE_QUESTIONS_C } from "@/data/formationInvasionMoreC";
+import { MORE_QUESTIONS_D } from "@/data/formationInvasionMoreD";
+import { STAR_PLAYERS_A } from "@/data/formationInvasionStarsA";
+import { STAR_PLAYERS_B } from "@/data/formationInvasionStarsB";
+import { STAR_PLAYERS_C } from "@/data/formationInvasionStarsC";
+
 export type FormationPosition = "GK" | "LB" | "CB" | "RB" | "CM" | "DM" | "LW" | "ST" | "RW";
 export type FormationQuestion = { text: string; answers: string[]; hint: string; clues: [string, string, string]; difficulty: "easy" | "medium" | "hard" };
 export type FormationPlayer = {
@@ -37,7 +46,11 @@ const p = (
 });
 
 // Historical facts stay fixed during a match; competition membership requires senior appearances.
-export const FORMATION_PLAYERS: FormationPlayer[] = [
+const MORE_QUESTIONS: Record<string, FormationQuestion[]> = {
+  ...MORE_QUESTIONS_A, ...MORE_QUESTIONS_B, ...MORE_QUESTIONS_C, ...MORE_QUESTIONS_D,
+};
+
+const BASE_FORMATION_PLAYERS: FormationPlayer[] = [
   p("neuer", "Manuel Neuer", ["GK"], ["bundesliga", "ucl", "worldcup", "euros"], "Manuel_Neuer", [
     q("Which country did Neuer represent when winning the 2014 World Cup?", ["Germany", "Deutschland"], "The host of the 2006 World Cup."),
     q("Which club sold Neuer to Bayern Munich in 2011?", ["Schalke", "Schalke 04", "FC Schalke 04"], "The Royal Blues from Gelsenkirchen."),
@@ -343,6 +356,13 @@ export const FORMATION_PLAYERS: FormationPlayer[] = [
     ...player, questions: [...player.questions, ...EXTRA_FORWARD_QUESTIONS[player.id]],
   })),
 ];
+
+export const FORMATION_PLAYERS: FormationPlayer[] = [
+  ...BASE_FORMATION_PLAYERS, ...STAR_PLAYERS_A, ...STAR_PLAYERS_B, ...STAR_PLAYERS_C,
+].map((player) => ({
+  ...player,
+  questions: [...player.questions, ...(MORE_QUESTIONS[player.id] ?? [])].map(withInitialClue),
+}));
 
 export const FORMATION_SLOTS: { position: FormationPosition; x: number; y: number }[] = [
   { position: "LW", x: 17, y: 15 }, { position: "ST", x: 50, y: 10 }, { position: "RW", x: 83, y: 15 },

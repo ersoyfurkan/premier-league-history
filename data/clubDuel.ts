@@ -206,22 +206,30 @@ export const playersForClub = (key: string, comp?: Competition) =>
 export const playersForBoth = (a: string, b: string, comp?: Competition) =>
   allCareers().filter((player) => player.clubs.has(a) && player.clubs.has(b) && (!comp || playerInComp(comp, player.name))).map((player) => player.name);
 
+const searchIndexes = new Map<Competition, { name: string; key: string }[]>();
+function searchIndex(comp: Competition) {
+  const cached = searchIndexes.get(comp);
+  if (cached) return cached;
+  const keys = new Set(DUEL_CLUBS[comp].map((club) => club.key));
+  const index = allCareers()
+    .filter((player) => [...player.clubs].some((club) => keys.has(club)) && playerInComp(comp, player.name))
+    .map((player) => ({ name: player.name, key: normalizeFootballPlayerName(player.name) }));
+  searchIndexes.set(comp, index);
+  return index;
+}
+
 // Autocomplete over every known player from the league's clubs, so suggestions never reveal the answer.
 export function searchDuelPlayers(comp: Competition, query: string, limit = 8): string[] {
   const q = normalizeFootballPlayerName(query);
   if (q.length < 2) return [];
-  const keys = new Set(DUEL_CLUBS[comp].map((club) => club.key));
-  const hits = allCareers().filter(
-    (player) => [...player.clubs].some((club) => keys.has(club)) && playerInComp(comp, player.name) && normalizeFootballPlayerName(player.name).includes(q),
-  );
-  const starts = (name: string) => {
-    const n = normalizeFootballPlayerName(name);
-    return n.startsWith(q) || n.split(" ").some((part) => part.startsWith(q)) ? 0 : 1;
-  };
-  return hits
-    .map((player) => player.name)
-    .sort((a, b) => starts(a) - starts(b))
-    .slice(0, limit);
+  const starting: string[] = [];
+  const containing: string[] = [];
+  for (const { name, key } of searchIndex(comp)) {
+    if (!key.includes(q)) continue;
+    (key.startsWith(q) || key.split(" ").some((part) => part.startsWith(q)) ? starting : containing).push(name);
+    if (starting.length >= limit) break;
+  }
+  return [...starting, ...containing].slice(0, limit);
 }
 
 // Returns the canonical player name if the guess is a full name, or a surname that is unique among the shared players.
