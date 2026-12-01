@@ -16,6 +16,9 @@ const GROUPS: Record<string, string> = {
   cro: "Domagoj Vida|Josko Gvardiol|Dejan Lovren",
   srb: "Filip Kostic|Mijat Gacinovic|Mile Svilar",
   mex: "Rafael Márquez|Santiago Giménez|Hirving Lozano|Orbelin Pineda|Javier Hernández|Raúl Jiménez",
+  den: "Christian Eriksen|Peter Schmeichel|Kasper Schmeichel|Pierre-Emile Højbjerg|Daniel Agger|Michael Laudrup|Brian Laudrup|Nicklas Bendtner",
+  nor: "Erling Haaland|Alf-Inge Haaland|Ole Gunnar Solskjaer|John Arne Riise|Martin Ødegaard|Sander Berge|Alexander Sørloth|Morten Gamst Pedersen|Tore Andre Flo",
+  egy: "Mohamed Salah|Mohamed Elneny|Mido|Ahmed Elmohamady|Hossam Ghaly|Trezeguet|Amr Zaki|Ahmed Hegazi",
 };
 
 const CP1252: Record<string, number> = {

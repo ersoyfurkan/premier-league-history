@@ -98,6 +98,14 @@ test("All eleven scopes have mixed single-category 8x8 boards, unique clubs/nati
         assert.ok(new Set(clues.map((clue) => clue.kind)).size >= 4);
         assert.ok(clues.some((clue) => clue.kind === "club"));
         assert.ok(clues.some((clue) => clue.kind === "nation"));
+        assert.ok(clues.filter((clue) => clue.kind === "club").length <= 8, `${comp}: too many club clues`);
+        if (comp === "general") {
+          assert.ok(clues.filter((clue) => clue.kind === "club").length <= 7, "general: too many club clues");
+          assert.ok(clues.filter((clue) => clue.kind === "nation").length >= 2, "general: too few nations");
+          for (const kind of ["award", "trophy", "manager", "teammate"]) {
+            assert.ok(clues.some((clue) => clue.kind === kind), `general: missing ${kind}`);
+          }
+        }
         for (const clue of clues) {
           assert.doesNotMatch(clue.label, /\b(?:OR|AND)\b|\s\+\s/);
           kinds.add(clue.kind);
@@ -109,12 +117,15 @@ test("All eleven scopes have mixed single-category 8x8 boards, unique clubs/nati
       const matches = (clue, key) => clue.id.slice(comp.length + 1).split("|").some((id) => byClue.get(id)?.has(key));
       for (let cell = 0; cell < 64; cell += 1) {
         const keys = board.answers[cell].map((id) => awardPlayerKey(snapshot.names[id]));
-        assert.ok(keys.length >= (legacy ? 3 : 1), `${comp} ${cell}`);
+        const minimum = variant < 4 ? 3 : !legacy && comp === "general" ? 2 : 1;
+        assert.ok(keys.length >= minimum, `${comp} ${cell}`);
         assert.equal(new Set(keys).size, keys.length);
         for (const key of keys) {
           assert.ok(scoped.has(key), `${comp}: scope leaked ${key}`);
-          assert.ok(matches(board.rows[Math.floor(cell / 8)], key), `${comp}: row mismatch ${key}`);
-          assert.ok(matches(board.columns[cell % 8], key), `${comp}: column mismatch ${key}`);
+          if (!legacy) {
+            assert.ok(matches(board.rows[Math.floor(cell / 8)], key), `${comp}: row mismatch ${key}`);
+            assert.ok(matches(board.columns[cell % 8], key), `${comp}: column mismatch ${key}`);
+          }
         }
       }
     }
@@ -138,6 +149,42 @@ test("All eleven scopes have mixed single-category 8x8 boards, unique clubs/nati
   }
 });
 
+test("General pool includes additional nationalities, domestic titles and dated manager and teammate clues", () => {
+  const source = prepared.competitions.general;
+  const members = (label) => {
+    const item = source.pool.find((entry) => entry.clue.label === label);
+    assert.ok(item, `Missing ${label}`);
+    return new Set(item.members.map((index) => awardPlayerKey(prepared.records[source.facts[index]].name)));
+  };
+  assert.ok(members("Denmark international").has(awardPlayerKey("Kasper Schmeichel")));
+  assert.ok(members("Denmark international").has(awardPlayerKey("Christian Eriksen")));
+  assert.ok(members("Norway international").has(awardPlayerKey("Erling Haaland")));
+  assert.ok(members("Egypt international").has(awardPlayerKey("Mohamed Salah")));
+  assert.ok(members("Premier League winner").has(awardPlayerKey("Mohamed Salah")));
+  assert.ok(!members("Premier League winner").has(awardPlayerKey("Lionel Messi")));
+  assert.ok(!members("Premier League winner").has(awardPlayerKey("Bacary Sagna")));
+  assert.ok(!members("Premier League winner").has(awardPlayerKey("Ryan Bertrand")));
+  assert.ok(members("Managed by Rafael Benitez (Liverpool, 2004/05)").has(awardPlayerKey("Steven Gerrard")));
+  const teammates = members("Teammate of Paolo Maldini (AC Milan, 2002/03)");
+  assert.ok(teammates.has(awardPlayerKey("Andrea Pirlo")));
+  assert.ok(!teammates.has(awardPlayerKey("Paolo Maldini")));
+  assert.ok(!teammates.has(awardPlayerKey("Cafu")));
+});
+
+test("New general boards rotate recognizable clubs, nations, honours and relationships", () => {
+  const clues = BATTLESHIP_BOARDS.general.slice(BATTLESHIP_LEGACY_VARIANTS)
+    .flatMap((board) => [...board.rows, ...board.columns]);
+  const labels = (kind) => new Set(clues.filter((clue) => clue.kind === kind).map((clue) => clue.label));
+  assert.ok(labels("club").size >= 10);
+  assert.ok(labels("nation").size >= 8);
+  assert.ok(labels("award").size >= 6);
+  assert.ok(labels("manager").size >= 5);
+  assert.ok(labels("teammate").size >= 6);
+  assert.ok(labels("trophy").has("2021-2025 European champion"));
+  assert.ok(labels("trophy").has("2021-2025 Copa America champion"));
+  assert.ok(labels("trophy").has("Premier League winner"));
+});
+
 test("Saved rooms using original variant indices still resolve the same clues and answers", () => {
   const legacy = Object.fromEntries(Object.entries(snapshot.competitions).map(([comp, boards]) => [
     comp, boards.slice(0, BATTLESHIP_LEGACY_VARIANTS).map((board) => ({
@@ -145,7 +192,7 @@ test("Saved rooms using original variant indices still resolve the same clues an
     })),
   ]));
   assert.equal(createHash("sha256").update(JSON.stringify(legacy)).digest("hex"),
-    "b007cdd1ba99291445cba20a024aa3d65170e5894e8067d9f3ab4cdccbb34ffb");
+    "0863a2288f8b91655d65b88dc5803166f91461a89ba158f9ca52127a3ed96dcb");
   for (const comp of Object.keys(COMPETITION_LABELS)) {
     const state = newBattleshipGame(comp, "creator");
     state.board = { variant: 0, rows: [0, 1, 2, 3, 4, 5, 6, 7], columns: [0, 1, 2, 3, 4, 5, 6, 7] };

@@ -884,7 +884,7 @@ test("stadiums use physical venues, country scopes, searchable aliases, and club
   assert.ok(!isRondoAnswer(anfield, "Old Trafford"));
 });
 
-test("relationships require documented modern spells and exclude self and non-overlapping club eras", () => {
+test("relationships require documented spells and exclude self and non-overlapping club eras", () => {
   for (const group of FOOTBALL_KNOWLEDGE_GROUPS) {
     assert.equal(new Set(group.entries.map((entry) => entry.name)).size, group.entries.length, group.id);
     assert.ok(group.entries.length > 0);
@@ -892,7 +892,7 @@ test("relationships require documented modern spells and exclude self and non-ov
   }
   for (const squad of MODERN_SQUADS) {
     const years = squad.season.match(/\d{4}/g).map(Number);
-    assert.ok(years.every((year) => year >= 2010 && year <= 2025));
+    assert.ok(years.every((year) => year >= 1998 && year <= 2025));
     assert.ok(!/capello|keegan|lippi|rijkaard/i.test(squad.manager));
     for (const anchor of squad.anchors) {
       assert.ok(knowledgeMatches(squad.entries, anchor));
@@ -912,6 +912,7 @@ test("relationships require documented modern spells and exclude self and non-ov
   assert.ok(!accepts("manager-mci2223", "Luis Suarez"));
   assert.ok(accepts("manager-mun1011", "Wayne Rooney"));
   assert.ok(!accepts("manager-mun1011", "Cristiano Ronaldo"));
+  assert.ok(!accepts("manager-int0910", "Luca Castellazzi"));
   assert.ok(!accepts("manager-che2021", "Fikayo Tomori"));
   assert.ok(!accepts("teammate-bar1415-lionelmessi", "Ousmane Dembele"));
   assert.ok(accepts("teammate-psg2122-lionelmessi", "Sergio Ramos"));

@@ -7,8 +7,8 @@ const awardSource = JSON.parse(readFileSync(new URL("../data/individualAwards.ge
 const awardById = new Map(awardSource.awards.map((award) => [award.id, award]));
 const output = new URL("../data/footballBattleship.generated.json", import.meta.url);
 const previous = JSON.parse(readFileSync(output, "utf8"));
-// Retain the original four variants and name indices for rooms already in D1.
-const legacyVariantCount = previous.legacyVariantCount ?? 4;
+// Preserve all previously playable variants and name indices for rooms already in D1.
+const legacyVariantCount = 16;
 const names = [...previous.names];
 const nameIds = new Map(names.map((name, index) => [awardPlayerKey(name.replace(/ı/g, "i")), index]));
 const playerId = (name) => {
@@ -27,7 +27,6 @@ const random = () => {
 const shuffle = (items) => items.map((value) => ({ value, rank: random() }))
   .sort((a, b) => a.rank - b.rank).map(({ value }) => value);
 const intersect = (first, second) => first.filter((id) => second.has(id));
-const MIN_ANSWERS = Number(process.env.MINA ?? 2);
 const VARIANTS = 12;
 const squadOf = (clue) => ["manager", "teammate"].includes(clue.kind) ? clue.label.match(/\(([^)]*)\)\s*$/)?.[1] : undefined;
 // Two clues are redundant when they describe the same squad or when most of the smaller set sits inside the other.
@@ -109,7 +108,7 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
   };
   const variants = [];
   const covered = new Set();
-  let minAnswers = MIN_ANSWERS;
+  let minAnswers = 2;
   for (const [level, limit] of LEVELS) {
   if (variants.length >= 8) break;
   minAnswers = level;
@@ -120,19 +119,28 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
     !redundant(row, column) && intersect(row.members, column.set).length >= minAnswers ? index : -1,
   ).filter((index) => index >= 0));
   const signatures = new Set();
+  const usage = new Map();
+  const uses = (index) => usage.get(index) ?? 0;
   for (let attempt = 0; attempt < 12000 && variants.length < VARIANTS; attempt += 1) {
     const rows = [];
     let columns = pool.map((_, index) => index);
     const missing = kinds.filter((kind) => !covered.has(kind));
     const desired = (missing.length ? missing : kinds)[attempt % (missing.length || kinds.length)];
     const order = shuffle(pool.map((_, index) => index));
-    const seedNation = order.find((index) => pool[index].kind === "nation" && compatible[index].length >= 8);
-    const priority = (index) => index === seedNation ? 2 : pool[index].kind === desired ? 1 : 0;
+    const seedNation = order.filter((index) => pool[index].kind === "nation" && compatible[index].length >= 8)
+      .sort((a, b) => comp === "general" ? uses(a) - uses(b) : 0)[0];
+    const nationalTrophy = comp === "general" && attempt % 3 === 0
+      ? order.find((index) => /2021-2025 (?:European|Copa America) champion/.test(pool[index].label)
+        && uses(index) === 0 && compatible[index].length >= 8)
+      : undefined;
+    const seedClue = nationalTrophy ?? seedNation;
+    const priority = (index) => index === seedClue ? 2 : pool[index].kind === desired ? 1 : 0;
     order.sort((a, b) => priority(b) - priority(a));
     for (let step = 0; step < 8; step += 1) {
       const options = [];
       for (const row of order) {
         if (rows.includes(row) || rows.some((other) => redundant(pool[row], pool[other]))) continue;
+        if (pool[row].kind === "club" && rows.filter((index) => pool[index].kind === "club").length >= 4) continue;
         const allowed = new Set(compatible[row]);
         const next = columns.filter((index) => allowed.has(index) && index !== row);
         if (next.length >= 8 && independentCount(next) >= 8) options.push({ row, next });
@@ -140,7 +148,11 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
       if (!options.length) break;
       let choice;
       if (step === 0) choice = options.sort((a, b) => priority(b.row) - priority(a.row))[0];
-      else choice = options.map((option) => ({ option, score: option.next.length * (0.4 + random()) }))
+      else choice = options.map((option) => ({
+        option,
+        score: option.next.length * (0.4 + random()) * (comp === "general" && pool[option.row].kind !== "club" ? 1.8 : 1)
+          * (comp === "general" && ["manager", "teammate"].includes(pool[option.row].kind) ? 2 / (1 + uses(option.row)) : 1),
+      }))
         .sort((a, b) => b.score - a.score)[0].option;
       rows.push(choice.row);
       columns = choice.next.filter((index) => !rows.includes(index));
@@ -148,18 +160,26 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
     if (rows.length !== 8) continue;
     const usedKinds = new Set(rows.map((index) => pool[index].kind));
     const picked = [];
-    const fits = (index) => !picked.some((other) => redundant(pool[index], pool[other]));
-    for (const index of shuffle(columns)) {
+    const fits = (index) => !picked.some((other) => redundant(pool[index], pool[other])) &&
+      (pool[index].kind !== "club" ||
+        [...rows, ...picked].filter((item) => pool[item].kind === "club").length < (comp === "general" ? 7 : 8));
+    const columnOrder = () => shuffle(columns).sort((a, b) => comp === "general" ? uses(a) - uses(b) : 0);
+    for (const index of columnOrder()) {
       if (!usedKinds.has(pool[index].kind) && fits(index)) {
         picked.push(index);
         usedKinds.add(pool[index].kind);
       }
     }
-    for (const index of shuffle(columns)) {
+    for (const index of columnOrder()) {
       if (picked.length === 8) break;
       if (!picked.includes(index) && fits(index)) picked.push(index);
     }
     if (picked.length !== 8 || !usedKinds.has("club") || !usedKinds.has("nation") || usedKinds.size < 4) continue;
+    if (comp === "general") {
+      const all = [...rows, ...picked];
+      if (all.filter((index) => pool[index].kind === "nation").length < 2 ||
+          !kinds.every((kind) => usedKinds.has(kind))) continue;
+    }
     if (attempt < 6000 && !usedKinds.has(desired)) continue;
     const answers = rows.flatMap((row) => picked.map((column) => intersect(pool[row].members, pool[column].set)));
     if (!answers.every((cell) => cell.length >= minAnswers)) continue;
@@ -171,6 +191,7 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
       return { id, label, kind, identity, badge, badgeAlt, badgeFallback, awardIds, reference, source };
     };
     variants.push({ rows: rows.map(clue), columns: picked.map(clue), answers });
+    for (const index of [...rows, ...picked]) usage.set(index, uses(index) + 1);
     usedKinds.forEach((kind) => covered.add(kind));
   }
   }

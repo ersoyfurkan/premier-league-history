@@ -96,7 +96,7 @@ const PL_FACTS: Fact[] = [
   f("Nicolas Anelka", "fra", "ars che mci", "won g100 a300"),
   f("Samir Nasri", "fra", "ars mci", "won"),
   f("Gaël Clichy", "fra", "ars mci", "won a300"),
-  f("Bacary Sagna", "fra", "ars mci", "won a300"),
+  f("Bacary Sagna", "fra", "ars mci", "a300"),
   f("Gilberto Silva", "bra", "ars", "won"),
   f("Gabriel Jesus", "bra", "mci ars", "won g50"),
   f("David Luiz", "bra", "che ars", "won"),
@@ -371,7 +371,7 @@ const PL_EXTRA: Fact[] = [
   f("Nathaniel Clyne", "eng", "sou liv", ""),
   f("Danny Ings", "eng", "sou liv avl wham", "g50"),
   f("Wayne Bridge", "eng", "sou che mci wham", "won a300"),
-  f("Ryan Bertrand", "eng", "sou che lei", "won"),
+  f("Ryan Bertrand", "eng", "sou che lei", ""),
   f("Pierre-Emile Højbjerg", "den", "sou tot", ""),
   f("Kevin De Bruyne", "bel", "che mci", "won g50 as50"),
   f("Raheem Sterling", "eng", "liv mci che ars", "won g100 a300 as50"),
@@ -1357,7 +1357,7 @@ const realPool = (comp: RealCompetition): Def[] => [
 // Cross-league pool: every club and nationality, plus the honours and managers that mean the same everywhere.
 const generalPool = (): Def[] => {
   const seen = new Set<string>();
-  return REAL_COMPETITIONS.flatMap((comp) =>
+  const existing = REAL_COMPETITIONS.flatMap((comp) =>
     [...POOL_CLUBS[comp], ...EXTRA_CLUB_DEFS(comp), ...POOL_ROWS[comp], ...EXTRA_ROWS[comp], ...KNOWLEDGE_DEFS].filter(
       (def) => {
         const label = def.clue.label;
@@ -1368,6 +1368,19 @@ const generalPool = (): Def[] => {
       },
     ),
   );
+  const nations = Object.entries(NATION_INFO)
+    .filter(([code]) => FACTS.general.filter((fact) => fact.nat.includes(code)).length >= 6)
+    .map(([code, [name, iso]]) => ({
+      clue: { label: `${name} international`, badge: nationLogo(iso), badgeAlt: `${name} national team crest` },
+      test: (fact: Fact) => fact.nat.includes(code),
+    }))
+    .filter((def) => !seen.has(def.clue.label));
+  const titles = (["pl", "laliga", "seriea", "bundesliga", "ligue1", "superlig"] as const).map((comp) => {
+    const winners = new Set(REAL_FACTS[comp].filter((fact) => fact.tags.includes("won")).map((fact) => normalizeFootballPlayerName(fact.name)));
+    const labels = { pl: "Premier League", laliga: "La Liga", seriea: "Serie A", bundesliga: "Bundesliga", ligue1: "Ligue 1", superlig: "Süper Lig" };
+    return { clue: { label: `${labels[comp]} winner` }, test: (fact: Fact) => winners.has(normalizeFootballPlayerName(fact.name)) };
+  });
+  return [...existing, ...nations, ...titles];
 };
 const GENERAL_POOL = generalPool();
 

@@ -41,6 +41,15 @@ const squad = (id: string, team: string, season: string, manager: string, manage
 
 // Senior players who appeared during a specified manager's spell, not merely at the same club in another year.
 export const MODERN_SQUADS: ModernSquad[] = [
+  squad("liv0405", "Liverpool", "2004/05", "Rafael Benitez", "benitez", "pl", ["Steven Gerrard", "Xabi Alonso"],
+    "Jerzy Dudek|Chris Kirkland|Steve Finnan|Sami Hyypia|Jamie Carragher|John Arne Riise|Djimi Traore|Josemi|Igor Biscan|Dietmar Hamann|Steven Gerrard|Xabi Alonso|Luis Garcia|Harry Kewell|Vladimir Smicer|Antonio Nunez|Milan Baros|Djibril Cisse|Florent Sinama Pongolle|Neil Mellor",
+    "2004\u201305 Liverpool F.C. season"),
+  squad("mil0203", "AC Milan", "2002/03", "Carlo Ancelotti", "ancelotti", "seriea", ["Paolo Maldini", "Andriy Shevchenko"],
+    "Dida|Christian Abbiati|Alessandro Costacurta|Paolo Maldini|Alessandro Nesta|Kakha Kaladze|Gennaro Gattuso|Andrea Pirlo|Clarence Seedorf|Rui Costa|Massimo Ambrosini|Serginho|Filippo Inzaghi|Andriy Shevchenko|Rivaldo|Jon Dahl Tomasson",
+    "2002\u201303 AC Milan season"),
+  squad("rma0102", "Real Madrid", "2001/02", "Vicente del Bosque", "delbosque", "laliga", ["Zinedine Zidane", "Raul"],
+    "Iker Casillas|Cesar Sanchez|Michel Salgado|Fernando Hierro|Ivan Helguera|Roberto Carlos|Aitor Karanka|Claude Makelele|Santiago Solari|Luis Figo|Zinedine Zidane|Steve McManaman|Guti|Raul/Raul Gonzalez|Fernando Morientes|Flavio Conceicao",
+    "2001\u201302 Real Madrid CF season"),
   squad("bar1415", "Barcelona", "2014/15", "Luis Enrique", "luisenrique", "laliga", ["Lionel Messi", "Neymar", "Luis Suarez"],
     "Marc-Andre ter Stegen|Claudio Bravo|Jordi Masip|Dani Alves|Gerard Pique|Javier Mascherano|Marc Bartra|Jeremy Mathieu|Thomas Vermaelen|Adriano|Jordi Alba|Martin Montoya|Douglas|Sergio Busquets|Xavi/Xavi Hernandez|Andres Iniesta|Ivan Rakitic|Rafinha|Sergi Roberto|Sergi Samper|Lionel Messi|Neymar/Neymar Jr|Luis Suarez|Pedro|Munir El Haddadi|Sandro Ramirez|Adama Traore",
     "2014\u201315 FC Barcelona season"),
@@ -138,7 +147,7 @@ export const MODERN_SQUADS: ModernSquad[] = [
     "Dida|Christian Abbiati|Cafu|Alessandro Nesta|Paolo Maldini|Kakha Kaladze|Massimo Oddo|Marek Jankulovski|Jaap Stam|Gennaro Gattuso|Andrea Pirlo|Massimo Ambrosini|Clarence Seedorf|Kaka|Ronaldinho|Filippo Inzaghi|Alberto Gilardino|Ricardo Oliveira|Marco Borriello|Giuseppe Pancaro",
     "2006\u201307 A.C. Milan season"),
   squad("int0910", "Inter Milan", "2009/10", "Jose Mourinho", "mourinho", "seriea", ["Samuel Eto'o", "Wesley Sneijder"],
-    "Julio Cesar|Luca Castellazzi|Maicon|Lucio|Walter Samuel|Ivan Cordoba|Cristian Chivu|Javier Zanetti|Davide Santon|Esteban Cambiasso|Thiago Motta|Dejan Stankovic|Wesley Sneijder|Sulley Muntari|Goran Pandev|Samuel Eto'o/Samuel Etoo|Diego Milito|Mario Balotelli|Marco Materazzi|Mario Balotelli",
+    "Julio Cesar|Maicon|Lucio|Walter Samuel|Ivan Cordoba|Cristian Chivu|Javier Zanetti|Davide Santon|Esteban Cambiasso|Thiago Motta|Dejan Stankovic|Wesley Sneijder|Sulley Muntari|Goran Pandev|Samuel Eto'o/Samuel Etoo|Diego Milito|Mario Balotelli|Marco Materazzi",
     "2009\u201310 Inter Milan season"),
   squad("juv1718", "Juventus", "2017/18", "Massimiliano Allegri", "allegri", "seriea", ["Paulo Dybala", "Gonzalo Higuain"],
     "Gianluigi Buffon|Wojciech Szczesny|Mattia Perin|Stephan Lichtsteiner|Giorgio Chiellini|Andrea Barzagli|Medhi Benatia|Daniele Rugani|Alex Sandro|Mattia De Sciglio|Miralem Pjanic|Sami Khedira|Blaise Matuidi|Claudio Marchisio|Rodrigo Bentancur|Paulo Dybala|Juan Cuadrado|Douglas Costa|Federico Bernardeschi|Gonzalo Higuain|Mario Mandzukic|Kwadwo Asamoah",
