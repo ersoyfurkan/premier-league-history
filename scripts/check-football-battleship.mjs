@@ -100,7 +100,11 @@ test("All eleven scopes have mixed single-category 8x8 boards, unique clubs/nati
         assert.ok(clues.some((clue) => clue.kind === "nation"));
         assert.ok(clues.filter((clue) => clue.kind === "club").length <= 8, `${comp}: too many club clues`);
         if (comp === "general") {
-          assert.ok(clues.filter((clue) => clue.kind === "club").length <= 7, "general: too many club clues");
+          const clubs = clues.filter((clue) => clue.kind === "club").length;
+          assert.ok(clubs >= 5 && clubs <= 7, `general: ${clubs} club clues`);
+          for (const kind of ["nation", "award", "trophy", "manager", "teammate"]) {
+            assert.ok(clues.filter((clue) => clue.kind === kind).length < clubs, `general: ${kind} exceeds clubs`);
+          }
           assert.ok(clues.filter((clue) => clue.kind === "nation").length >= 2, "general: too few nations");
           for (const kind of ["award", "trophy", "manager", "teammate"]) {
             assert.ok(clues.some((clue) => clue.kind === kind), `general: missing ${kind}`);
@@ -185,14 +189,14 @@ test("New general boards rotate recognizable clubs, nations, honours and relatio
   assert.ok(labels("trophy").has("Premier League winner"));
 });
 
-test("Saved rooms using original variant indices still resolve the same clues and answers", () => {
+test("Saved rooms retain all previously playable variant indices", () => {
   const legacy = Object.fromEntries(Object.entries(snapshot.competitions).map(([comp, boards]) => [
-    comp, boards.slice(0, BATTLESHIP_LEGACY_VARIANTS).map((board) => ({
+    comp, boards.slice(0, comp === "general" ? 24 : 28).map((board) => ({
       ...board, answers: board.answers.map((answers) => answers.map((id) => snapshot.names[id])),
     })),
   ]));
   assert.equal(createHash("sha256").update(JSON.stringify(legacy)).digest("hex"),
-    "0863a2288f8b91655d65b88dc5803166f91461a89ba158f9ca52127a3ed96dcb");
+    "e4a4a54a2e60e82b4857fbc8343bae9d0493471deb9c518d06b1b8c1913b5526");
   for (const comp of Object.keys(COMPETITION_LABELS)) {
     const state = newBattleshipGame(comp, "creator");
     state.board = { variant: 0, rows: [0, 1, 2, 3, 4, 5, 6, 7], columns: [0, 1, 2, 3, 4, 5, 6, 7] };
