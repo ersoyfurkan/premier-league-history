@@ -70,6 +70,14 @@ export type LeagueConfig = {
   allTime: typeof serieAAllTime;
   winners: typeof serieAWinners;
   seasonDecades: string[];
+  archiveDetails?: {
+    season: string;
+    description: string;
+    groups: {
+      name: string;
+      rows: { club: string; played: number; won: number; drawn: number; lost: number; goalsFor: number; goalsAgainst: number; points: number }[];
+    }[];
+  }[];
 };
 
 const Cfg = createContext<LeagueConfig | null>(null);
@@ -525,7 +533,7 @@ function Rivalries() {
 }
 
 function SeasonArchive() {
-  const { name, seasons, since, seasonDecades } = useCfg();
+  const { name, seasons, since, seasonDecades, archiveDetails } = useCfg();
   const [decade, setDecade] = useState("all");
   const decades = ["all", ...seasonDecades];
   const rows = seasons.filter((season) => {
@@ -566,7 +574,7 @@ function SeasonArchive() {
                 <td className="px-3 py-3 text-fore-muted">{season.runnerUp}</td>
                 <td className="px-3 py-3 text-fore-muted">{season.thirdPlace}</td>
                 <td className="px-3 py-3">
-                  {season.topScorer} <span className="font-mono text-primary">({season.goals})</span>
+                  {season.topScorer || "—"} {season.goals > 0 && <span className="font-mono text-primary">({season.goals})</span>}
                 </td>
               </tr>
             ))}
@@ -574,6 +582,41 @@ function SeasonArchive() {
         </table>
       </div>
       <p className="text-center text-xs text-fore-muted">{rows.length} completed seasons shown</p>
+      {archiveDetails?.filter((detail) => rows.some((row) => row.season === detail.season)).map((detail) => (
+        <div key={detail.season} className="space-y-4">
+          <div className="text-center">
+            <h3 className="text-2xl">{detail.season} group standings</h3>
+            <p className="mt-2 text-sm text-fore-muted">{detail.description}</p>
+          </div>
+          <div className="grid gap-4 xl:grid-cols-2">
+            {detail.groups.map((group) => (
+              <div key={group.name} className="data-card overflow-x-auto p-4">
+                <h4 className="mb-3 text-lg">{group.name}</h4>
+                <table className="w-full min-w-[500px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-border bg-surface2">
+                      {["Pos", "Club", "P", "W", "D", "L", "GF", "GA", "Pts"].map((heading) => (
+                        <th key={heading} scope="col" className={th}>{heading}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {group.rows.map((row, index) => (
+                      <tr key={row.club} className="border-b border-border-dim">
+                        <td className="px-3 py-2">{index + 1}</td>
+                        <td className="px-3 py-2 whitespace-nowrap">{row.club}</td>
+                        {[row.played, row.won, row.drawn, row.lost, row.goalsFor, row.goalsAgainst, row.points].map((value, i) => (
+                          <td key={i} className="px-3 py-2 font-mono">{value}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
