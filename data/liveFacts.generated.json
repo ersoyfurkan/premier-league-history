@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-30T16:31:04.428Z",
+ "updatedAt": "2026-12-01T23:25:17.678Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -378,9 +378,9 @@
     "Chelsea",
     "Newcastle United",
     "Aston Villa",
+    "Coventry City",
     "Nottingham Forest",
     "Ipswich Town",
-    "Coventry City",
     "Fulham",
     "Sunderland",
     "Manchester United",
@@ -965,14 +965,14 @@
     "Athletic Club",
     "Alavés",
     "Villarreal",
-    "Osasuna",
     "Espanyol",
+    "Osasuna",
     "Deportivo",
     "Rayo Vallecano",
     "Celta Vigo",
     "Valencia",
-    "Levante",
     "Getafe",
+    "Levante",
     "Elche",
     "Málaga"
    ],
@@ -1008,13 +1008,13 @@
      "value": 8
     },
     {
-     "name": "Sergio Camello",
-     "club": "Rayo Vallecano",
+     "name": "Roberto Fernández",
+     "club": "Espanyol",
      "value": 7
     },
     {
-     "name": "Roberto Fernández",
-     "club": "Espanyol",
+     "name": "Sergio Camello",
+     "club": "Rayo Vallecano",
      "value": 7
     },
     {
@@ -1548,18 +1548,18 @@
     "Lazio",
     "AS Roma",
     "Internazionale",
-    "Como",
     "AC Milan",
+    "Como",
     "Frosinone",
     "Juventus",
     "Napoli",
     "Bologna",
-    "Cagliari",
-    "Genoa",
     "Atalanta",
+    "Genoa",
+    "Cagliari",
     "Torino",
-    "Lecce",
     "Monza",
+    "Lecce",
     "Fiorentina",
     "Udinese",
     "Sassuolo",
@@ -1578,6 +1578,11 @@
      "value": 11
     },
     {
+     "name": "Nikola Krstovic",
+     "club": "Atalanta",
+     "value": 8
+    },
+    {
      "name": "Marcus Thuram",
      "club": "Internazionale",
      "value": 8
@@ -1590,11 +1595,6 @@
     {
      "name": "Tasos Douvikas",
      "club": "Como",
-     "value": 7
-    },
-    {
-     "name": "Nikola Krstovic",
-     "club": "Atalanta",
      "value": 7
     },
     {
@@ -1613,6 +1613,11 @@
      "value": 6
     },
     {
+     "name": "Adrien Rabiot",
+     "club": "AC Milan",
+     "value": 6
+    },
+    {
      "name": "Alphadjo Cissè",
      "club": "AC Milan",
      "value": 6
@@ -1628,6 +1633,11 @@
      "value": 5
     },
     {
+     "name": "Daniel Maldini",
+     "club": "Cagliari",
+     "value": 5
+    },
+    {
      "name": "Matìas Soulè",
      "club": "AS Roma",
      "value": 5
@@ -1638,11 +1648,6 @@
      "value": 5
     },
     {
-     "name": "Daniel Maldini",
-     "club": "Cagliari",
-     "value": 5
-    },
-    {
      "name": "Ché Adams",
      "club": "Torino",
      "value": 5
@@ -1650,11 +1655,6 @@
     {
      "name": "Rodrigo Mora",
      "club": "AS Roma",
-     "value": 5
-    },
-    {
-     "name": "Adrien Rabiot",
-     "club": "AC Milan",
      "value": 5
     },
     {
@@ -1675,6 +1675,11 @@
      "value": 7
     },
     {
+     "name": "Nicola Zalewski",
+     "club": "Atalanta",
+     "value": 7
+    },
+    {
      "name": "Adrien Rabiot",
      "club": "AC Milan",
      "value": 6
@@ -1687,11 +1692,6 @@
     {
      "name": "Juan Miranda",
      "club": "Bologna",
-     "value": 5
-    },
-    {
-     "name": "Nicola Zalewski",
-     "club": "Atalanta",
      "value": 5
     },
     {
@@ -1730,14 +1730,19 @@
      "value": 4
     },
     {
+     "name": "Diego Moreira",
+     "club": "AC Milan",
+     "value": 4
+    },
+    {
      "name": "Paulo Dybala",
      "club": "AS Roma",
      "value": 4
     },
     {
-     "name": "Diego Moreira",
-     "club": "AC Milan",
-     "value": 4
+     "name": "Charles De Ketelaere",
+     "club": "Atalanta",
+     "value": 3
     },
     {
      "name": "Nicolò Cambiaghi",
@@ -1752,11 +1757,6 @@
     {
      "name": "Matteo Politano",
      "club": "Napoli",
-     "value": 3
-    },
-    {
-     "name": "Charles De Ketelaere",
-     "club": "Atalanta",
      "value": 3
     },
     {
@@ -2926,8 +2926,8 @@
    "currentTable": [
     "Galatasaray",
     "Trabzonspor",
-    "Amed SFK",
     "Besiktas",
+    "Amed SFK",
     "Fenerbahce",
     "Istanbul Basaksehir",
     "Kasimpasa",
@@ -2952,7 +2952,7 @@
     {
      "name": "Dusan Vlahovic",
      "club": "Besiktas",
-     "value": 11
+     "value": 12
     },
     {
      "name": "Adrian Benedyczak",
@@ -2985,13 +2985,13 @@
      "value": 7
     },
     {
-     "name": "Vedat Muriqi",
-     "club": "Fenerbahce",
+     "name": "Juan",
+     "club": "Goztepe",
      "value": 7
     },
     {
-     "name": "Juan",
-     "club": "Goztepe",
+     "name": "Vedat Muriqi",
+     "club": "Fenerbahce",
      "value": 7
     },
     {
@@ -3030,6 +3030,11 @@
      "value": 4
     },
     {
+     "name": "Ernest Muçi",
+     "club": "Trabzonspor",
+     "value": 4
+    },
+    {
      "name": "Alexandros Kyziridis",
      "club": "Çorum FK",
      "value": 4
@@ -3037,11 +3042,6 @@
     {
      "name": "Bertug Yildirim",
      "club": "Istanbul Basaksehir",
-     "value": 4
-    },
-    {
-     "name": "Samuel Ballet",
-     "club": "Amed SFK",
      "value": 4
     }
    ],
@@ -3072,8 +3072,18 @@
      "value": 5
     },
     {
+     "name": "Mohamed Salah",
+     "club": "Trabzonspor",
+     "value": 4
+    },
+    {
      "name": "Gift Orban",
      "club": "Amed SFK",
+     "value": 4
+    },
+    {
+     "name": "Leandro Trossard",
+     "club": "Besiktas",
      "value": 4
     },
     {
@@ -3084,11 +3094,6 @@
     {
      "name": "Irfan Can Kahveci",
      "club": "Fenerbahce",
-     "value": 4
-    },
-    {
-     "name": "Leandro Trossard",
-     "club": "Besiktas",
      "value": 4
     },
     {
@@ -3107,13 +3112,13 @@
      "value": 3
     },
     {
-     "name": "Mohamed Salah",
-     "club": "Trabzonspor",
+     "name": "Deniz Turuc",
+     "club": "Konyaspor",
      "value": 3
     },
     {
-     "name": "Deniz Turuc",
-     "club": "Konyaspor",
+     "name": "Lucas Torreira",
+     "club": "Galatasaray",
      "value": 3
     },
     {
@@ -3132,18 +3137,13 @@
      "value": 3
     },
     {
-     "name": "Lucas Torreira",
+     "name": "Alexey Batrakov",
      "club": "Galatasaray",
      "value": 3
     },
     {
      "name": "Adedire Mebude",
      "club": "Caykur Rizespor",
-     "value": 3
-    },
-    {
-     "name": "Munir Mercan",
-     "club": "Fenerbahce",
      "value": 3
     }
    ]
