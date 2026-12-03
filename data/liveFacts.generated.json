@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-01T23:25:17.678Z",
+ "updatedAt": "2026-12-03T04:33:25.731Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -367,17 +367,17 @@
    "currentTable": [
     "Arsenal",
     "Manchester City",
-    "Brighton & Hove Albion",
     "Liverpool",
+    "Brighton & Hove Albion",
     "AFC Bournemouth",
     "Brentford",
     "Leeds United",
-    "Tottenham Hotspur",
-    "Hull City",
-    "Everton",
     "Chelsea",
     "Newcastle United",
+    "Hull City",
+    "Tottenham Hotspur",
     "Aston Villa",
+    "Everton",
     "Coventry City",
     "Nottingham Forest",
     "Ipswich Town",
@@ -535,6 +535,16 @@
      "value": 4
     },
     {
+     "name": "Julio Enciso",
+     "club": "Ipswich Town",
+     "value": 3
+    },
+    {
+     "name": "Jack Rudoni",
+     "club": "Coventry City",
+     "value": 3
+    },
+    {
      "name": "Oliver McBurnie",
      "club": "Hull City",
      "value": 3
@@ -547,11 +557,6 @@
     {
      "name": "Daichi Kamada",
      "club": "Crystal Palace",
-     "value": 3
-    },
-    {
-     "name": "Julio Enciso",
-     "club": "Ipswich Town",
      "value": 3
     },
     {
@@ -582,11 +587,6 @@
     {
      "name": "Mohammed Kudus",
      "club": "Tottenham Hotspur",
-     "value": 3
-    },
-    {
-     "name": "Cody Gakpo",
-     "club": "Liverpool",
      "value": 3
     }
    ]
@@ -956,8 +956,8 @@
    ],
    "currentTable": [
     "Barcelona",
-    "Atlético Madrid",
     "Real Madrid",
+    "Atlético Madrid",
     "Real Betis",
     "Sevilla",
     "Real Sociedad",
