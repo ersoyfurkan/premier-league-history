@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-05T13:58:42.627Z",
+ "updatedAt": "2026-12-06T14:08:35.994Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -369,33 +369,48 @@
     "Manchester City",
     "Liverpool",
     "Brighton & Hove Albion",
-    "AFC Bournemouth",
-    "Brentford",
     "Leeds United",
-    "Tottenham Hotspur",
+    "Brentford",
     "Chelsea",
-    "Newcastle United",
+    "AFC Bournemouth",
     "Hull City",
+    "Tottenham Hotspur",
+    "Newcastle United",
     "Aston Villa",
     "Everton",
     "Coventry City",
     "Nottingham Forest",
     "Fulham",
     "Ipswich Town",
-    "Sunderland",
     "Manchester United",
+    "Sunderland",
     "Crystal Palace"
    ],
    "scorers": [
     {
      "name": "Erling Haaland",
      "club": "Manchester City",
-     "value": 11
+     "value": 12
+    },
+    {
+     "name": "Dominic Calvert-Lewin",
+     "club": "Leeds United",
+     "value": 7
     },
     {
      "name": "Alexander Isak",
      "club": "Liverpool",
      "value": 7
+    },
+    {
+     "name": "Evanilson",
+     "club": "AFC Bournemouth",
+     "value": 6
+    },
+    {
+     "name": "Marcus Tavernier",
+     "club": "AFC Bournemouth",
+     "value": 6
     },
     {
      "name": "Harvey Barnes",
@@ -408,18 +423,8 @@
      "value": 6
     },
     {
-     "name": "Evanilson",
-     "club": "AFC Bournemouth",
-     "value": 6
-    },
-    {
      "name": "Thierno Barry",
      "club": "Everton",
-     "value": 6
-    },
-    {
-     "name": "Marcus Tavernier",
-     "club": "AFC Bournemouth",
      "value": 6
     },
     {
@@ -433,8 +438,8 @@
      "value": 5
     },
     {
-     "name": "Dominic Calvert-Lewin",
-     "club": "Leeds United",
+     "name": "Bruno Fernandes",
+     "club": "Manchester United",
      "value": 5
     },
     {
@@ -463,28 +468,23 @@
      "value": 4
     },
     {
+     "name": "Jack Rudoni",
+     "club": "Coventry City",
+     "value": 4
+    },
+    {
      "name": "Kevin Schade",
      "club": "Brentford",
      "value": 4
     },
     {
+     "name": "Mohamed Belloumi",
+     "club": "Hull City",
+     "value": 4
+    },
+    {
      "name": "Kai Havertz",
      "club": "Arsenal",
-     "value": 4
-    },
-    {
-     "name": "Bruno Fernandes",
-     "club": "Manchester United",
-     "value": 4
-    },
-    {
-     "name": "Noah Okafor",
-     "club": "Leeds United",
-     "value": 4
-    },
-    {
-     "name": "Rodrigo Muniz",
-     "club": "Fulham",
      "value": 4
     }
    ],
@@ -525,6 +525,11 @@
      "value": 4
     },
     {
+     "name": "Bruno Fernandes",
+     "club": "Manchester United",
+     "value": 4
+    },
+    {
      "name": "Jaidon Anthony",
      "club": "Brentford",
      "value": 4
@@ -538,11 +543,6 @@
      "name": "Johan Manzambi",
      "club": "Aston Villa",
      "value": 4
-    },
-    {
-     "name": "Oliver McBurnie",
-     "club": "Hull City",
-     "value": 3
     },
     {
      "name": "Cole Palmer",
@@ -570,23 +570,23 @@
      "value": 3
     },
     {
+     "name": "Pedro Neto",
+     "club": "Chelsea",
+     "value": 3
+    },
+    {
      "name": "Dango Ouattara",
      "club": "Brentford",
      "value": 3
     },
     {
-     "name": "Mohamed Belloumi",
+     "name": "Oliver McBurnie",
      "club": "Hull City",
      "value": 3
     },
     {
-     "name": "Andy Robertson",
-     "club": "Tottenham Hotspur",
-     "value": 3
-    },
-    {
-     "name": "Mohammed Kudus",
-     "club": "Tottenham Hotspur",
+     "name": "Mohamed Belloumi",
+     "club": "Hull City",
      "value": 3
     }
    ]
@@ -961,14 +961,14 @@
     "Real Betis",
     "Sevilla",
     "Real Sociedad",
+    "Villarreal",
     "Alavés",
     "Racing Santander",
     "Athletic Club",
-    "Villarreal",
-    "Espanyol",
-    "Osasuna",
     "Deportivo",
     "Rayo Vallecano",
+    "Espanyol",
+    "Osasuna",
     "Celta Vigo",
     "Valencia",
     "Getafe",
@@ -980,7 +980,7 @@
     {
      "name": "Raphinha",
      "club": "Barcelona",
-     "value": 19
+     "value": 21
     },
     {
      "name": "Kylian Mbappé",
@@ -1023,13 +1023,28 @@
      "value": 7
     },
     {
+     "name": "Pierre-Emerick Aubameyang",
+     "club": "Deportivo",
+     "value": 7
+    },
+    {
      "name": "Adrián Niño",
      "club": "Málaga",
      "value": 7
     },
     {
+     "name": "Luka Sucic",
+     "club": "Real Sociedad",
+     "value": 6
+    },
+    {
      "name": "Álex Baena",
      "club": "Atlético Madrid",
+     "value": 6
+    },
+    {
+     "name": "Georges Mikautadze",
+     "club": "Villarreal",
      "value": 6
     },
     {
@@ -1043,33 +1058,18 @@
      "value": 6
     },
     {
-     "name": "Pierre-Emerick Aubameyang",
-     "club": "Deportivo",
-     "value": 6
-    },
-    {
-     "name": "Luka Sucic",
-     "club": "Real Sociedad",
-     "value": 5
-    },
-    {
      "name": "Jude Bellingham",
      "club": "Real Madrid",
      "value": 5
     },
     {
-     "name": "Álex Berenguer",
-     "club": "Athletic Club",
-     "value": 5
-    },
-    {
-     "name": "Georges Mikautadze",
-     "club": "Villarreal",
-     "value": 5
-    },
-    {
      "name": "Roger Brugué",
      "club": "Levante",
+     "value": 5
+    },
+    {
+     "name": "Álex Berenguer",
+     "club": "Athletic Club",
      "value": 5
     },
     {
@@ -1095,8 +1095,18 @@
      "value": 6
     },
     {
-     "name": "Mariano Díaz",
-     "club": "Alavés",
+     "name": "Alberto Moleiro",
+     "club": "Villarreal",
+     "value": 6
+    },
+    {
+     "name": "Fermín López",
+     "club": "Barcelona",
+     "value": 6
+    },
+    {
+     "name": "Mikel Oyarzabal",
+     "club": "Real Sociedad",
      "value": 5
     },
     {
@@ -1105,13 +1115,8 @@
      "value": 5
     },
     {
-     "name": "Alberto Moleiro",
-     "club": "Villarreal",
-     "value": 5
-    },
-    {
-     "name": "Fermín López",
-     "club": "Barcelona",
+     "name": "Mariano Díaz",
+     "club": "Alavés",
      "value": 5
     },
     {
@@ -1125,13 +1130,13 @@
      "value": 4
     },
     {
-     "name": "Álex Baena",
-     "club": "Atlético Madrid",
+     "name": "Iñigo Vicente",
+     "club": "Racing Santander",
      "value": 4
     },
     {
-     "name": "Iñigo Vicente",
-     "club": "Racing Santander",
+     "name": "Álex Baena",
+     "club": "Atlético Madrid",
      "value": 4
     },
     {
@@ -1145,11 +1150,6 @@
      "value": 4
     },
     {
-     "name": "Mikel Oyarzabal",
-     "club": "Real Sociedad",
-     "value": 4
-    },
-    {
      "name": "Álex Berenguer",
      "club": "Athletic Club",
      "value": 4
@@ -1160,18 +1160,18 @@
      "value": 4
     },
     {
+     "name": "Karim Adeyemi",
+     "club": "Barcelona",
+     "value": 3
+    },
+    {
      "name": "Kylian Mbappé",
      "club": "Real Madrid",
      "value": 3
     },
     {
-     "name": "Yan Diomande",
-     "club": "Real Madrid",
-     "value": 3
-    },
-    {
-     "name": "Javier Guerra",
-     "club": "Valencia",
+     "name": "Unai López",
+     "club": "Rayo Vallecano",
      "value": 3
     },
     {
@@ -1575,16 +1575,21 @@
     {
      "name": "Gustavo Varela",
      "club": "Monza",
-     "value": 11
-    },
-    {
-     "name": "Nikola Krstovic",
-     "club": "Atalanta",
-     "value": 8
+     "value": 12
     },
     {
      "name": "Marcus Thuram",
      "club": "Internazionale",
+     "value": 9
+    },
+    {
+     "name": "Pio Esposito",
+     "club": "Internazionale",
+     "value": 8
+    },
+    {
+     "name": "Nikola Krstovic",
+     "club": "Atalanta",
      "value": 8
     },
     {
@@ -1596,11 +1601,6 @@
      "name": "Tasos Douvikas",
      "club": "Como",
      "value": 7
-    },
-    {
-     "name": "Pio Esposito",
-     "club": "Internazionale",
-     "value": 6
     },
     {
      "name": "Milutin Osmajic",
@@ -1623,13 +1623,13 @@
      "value": 6
     },
     {
-     "name": "Matìas Soulè",
-     "club": "AS Roma",
+     "name": "Giacomo Calo",
+     "club": "Frosinone",
      "value": 5
     },
     {
-     "name": "Giacomo Calo",
-     "club": "Frosinone",
+     "name": "Matìas Soulè",
+     "club": "AS Roma",
      "value": 5
     },
     {
@@ -1690,14 +1690,14 @@
      "value": 5
     },
     {
-     "name": "Juan Miranda",
-     "club": "Bologna",
+     "name": "Andy Diouf",
+     "club": "Internazionale",
      "value": 5
     },
     {
-     "name": "Giorgi Kvernadze",
-     "club": "Frosinone",
-     "value": 4
+     "name": "Juan Miranda",
+     "club": "Bologna",
+     "value": 5
     },
     {
      "name": "Romano Schmid",
@@ -1710,13 +1710,13 @@
      "value": 4
     },
     {
-     "name": "Nico Paz",
-     "club": "Como",
+     "name": "Giorgi Kvernadze",
+     "club": "Frosinone",
      "value": 4
     },
     {
-     "name": "Tijjani Noslin",
-     "club": "Lazio",
+     "name": "Nico Paz",
+     "club": "Como",
      "value": 4
     },
     {
@@ -1725,8 +1725,8 @@
      "value": 4
     },
     {
-     "name": "Andy Diouf",
-     "club": "Internazionale",
+     "name": "Tijjani Noslin",
+     "club": "Lazio",
      "value": 4
     },
     {
@@ -1740,6 +1740,11 @@
      "value": 4
     },
     {
+     "name": "Ricardo Mangas",
+     "club": "Monza",
+     "value": 3
+    },
+    {
      "name": "Nicolò Cambiaghi",
      "club": "Bologna",
      "value": 3
@@ -1750,13 +1755,8 @@
      "value": 3
     },
     {
-     "name": "Charles De Ketelaere",
-     "club": "Atalanta",
-     "value": 3
-    },
-    {
-     "name": "Donyell Malen",
-     "club": "AS Roma",
+     "name": "Federico Dimarco",
+     "club": "Internazionale",
      "value": 3
     },
     {
@@ -1765,8 +1765,8 @@
      "value": 3
     },
     {
-     "name": "Marcus Thuram",
-     "club": "Internazionale",
+     "name": "Charles De Ketelaere",
+     "club": "Atalanta",
      "value": 3
     }
    ]
@@ -2040,48 +2040,48 @@
    ],
    "currentTable": [
     "Bayern Munich",
-    "Borussia Dortmund",
-    "SC Freiburg",
-    "RB Leipzig",
     "Bayer Leverkusen",
+    "SC Freiburg",
+    "Borussia Dortmund",
+    "RB Leipzig",
     "Werder Bremen",
     "Eintracht Frankfurt",
     "FC Augsburg",
+    "Mainz",
+    "Hamburg SV",
     "VfB Stuttgart",
     "FC Cologne",
     "SC Paderborn 07",
-    "Mainz",
-    "SV Elversberg",
-    "Hamburg SV",
     "TSG Hoffenheim",
+    "SV Elversberg",
     "Schalke 04",
     "1. FC Union Berlin",
     "Borussia Mönchengladbach"
    ],
    "scorers": [
     {
+     "name": "Patrik Schick",
+     "club": "Bayer Leverkusen",
+     "value": 13
+    },
+    {
      "name": "Niclas Füllkrug",
      "club": "Werder Bremen",
      "value": 11
     },
     {
-     "name": "Patrik Schick",
-     "club": "Bayer Leverkusen",
-     "value": 10
-    },
-    {
-     "name": "Michael Olise",
-     "club": "Bayern Munich",
-     "value": 7
-    },
-    {
      "name": "Phillip Tietz",
      "club": "Mainz",
-     "value": 7
+     "value": 8
     },
     {
      "name": "Younes Ebnoutalib",
      "club": "Eintracht Frankfurt",
+     "value": 7
+    },
+    {
+     "name": "Michael Olise",
+     "club": "Bayern Munich",
      "value": 7
     },
     {
@@ -2095,13 +2095,13 @@
      "value": 6
     },
     {
-     "name": "Felix Nmecha",
-     "club": "Borussia Dortmund",
+     "name": "Igor Matanovic",
+     "club": "SC Freiburg",
      "value": 6
     },
     {
-     "name": "Igor Matanovic",
-     "club": "SC Freiburg",
+     "name": "Felix Nmecha",
+     "club": "Borussia Dortmund",
      "value": 6
     },
     {
@@ -2115,18 +2115,13 @@
      "value": 6
     },
     {
-     "name": "Stefano Marino",
-     "club": "SC Paderborn 07",
-     "value": 5
-    },
-    {
      "name": "Antonio Nusa",
      "club": "RB Leipzig",
      "value": 5
     },
     {
-     "name": "Ermedin Demirovic",
-     "club": "VfB Stuttgart",
+     "name": "Stefano Marino",
+     "club": "SC Paderborn 07",
      "value": 5
     },
     {
@@ -2137,6 +2132,11 @@
     {
      "name": "Yuito Suzuki",
      "club": "SC Freiburg",
+     "value": 5
+    },
+    {
+     "name": "Ermedin Demirovic",
+     "club": "VfB Stuttgart",
      "value": 5
     },
     {
@@ -2182,6 +2182,11 @@
      "value": 6
     },
     {
+     "name": "Albert Grønbaek",
+     "club": "Hamburg SV",
+     "value": 5
+    },
+    {
      "name": "Brajan Gruda",
      "club": "RB Leipzig",
      "value": 5
@@ -2189,11 +2194,6 @@
     {
      "name": "Miguel Gutiérrez",
      "club": "Bayer Leverkusen",
-     "value": 4
-    },
-    {
-     "name": "Derry Scherhant",
-     "club": "SC Freiburg",
      "value": 4
     },
     {
@@ -2207,8 +2207,8 @@
      "value": 4
     },
     {
-     "name": "Albert Grønbaek",
-     "club": "Hamburg SV",
+     "name": "Derry Scherhant",
+     "club": "SC Freiburg",
      "value": 4
     },
     {
@@ -2227,23 +2227,28 @@
      "value": 3
     },
     {
-     "name": "Michael Olise",
-     "club": "Bayern Munich",
-     "value": 3
-    },
-    {
      "name": "Anthony Caci",
      "club": "Mainz",
      "value": 3
     },
     {
-     "name": "Tom Bischof",
-     "club": "Bayern Munich",
+     "name": "Chuki",
+     "club": "Werder Bremen",
      "value": 3
     },
     {
      "name": "Ibrahim Maza",
      "club": "Bayer Leverkusen",
+     "value": 3
+    },
+    {
+     "name": "Michael Olise",
+     "club": "Bayern Munich",
+     "value": 3
+    },
+    {
+     "name": "Tom Bischof",
+     "club": "Bayern Munich",
      "value": 3
     },
     {
@@ -2254,11 +2259,6 @@
     {
      "name": "Christopher Nkunku",
      "club": "RB Leipzig",
-     "value": 3
-    },
-    {
-     "name": "Konstantinos Karetsas",
-     "club": "Borussia Dortmund",
      "value": 3
     }
    ]
@@ -2511,32 +2511,32 @@
    "currentTable": [
     "Paris Saint-Germain",
     "Paris FC",
+    "AS Monaco",
+    "Lille",
     "Marseille",
     "Brest",
-    "Lille",
     "Nice",
     "Lyon",
-    "AS Monaco",
+    "Lorient",
     "Lens",
     "Toulouse",
     "Stade Rennais",
-    "Lorient",
     "Le Mans",
     "Strasbourg",
-    "Troyes",
     "AJ Auxerre",
+    "Troyes",
     "Angers",
     "Le Havre AC"
    ],
    "scorers": [
     {
-     "name": "Amine Gouiri",
-     "club": "Marseille",
+     "name": "Lassine Sinayoko",
+     "club": "Paris FC",
      "value": 9
     },
     {
-     "name": "Lassine Sinayoko",
-     "club": "Paris FC",
+     "name": "Amine Gouiri",
+     "club": "Marseille",
      "value": 9
     },
     {
@@ -2550,9 +2550,9 @@
      "value": 9
     },
     {
-     "name": "Ferran Torres",
-     "club": "Paris Saint-Germain",
-     "value": 6
+     "name": "Cameron Archer",
+     "club": "AJ Auxerre",
+     "value": 7
     },
     {
      "name": "Louis Mafouta",
@@ -2560,13 +2560,13 @@
      "value": 6
     },
     {
-     "name": "Casper Tengstedt",
-     "club": "Toulouse",
+     "name": "Ferran Torres",
+     "club": "Paris Saint-Germain",
      "value": 6
     },
     {
-     "name": "Cameron Archer",
-     "club": "AJ Auxerre",
+     "name": "Casper Tengstedt",
+     "club": "Toulouse",
      "value": 6
     },
     {
@@ -2580,11 +2580,6 @@
      "value": 6
     },
     {
-     "name": "Ludovic Ajorque",
-     "club": "Brest",
-     "value": 5
-    },
-    {
      "name": "Florian Thauvin",
      "club": "Lens",
      "value": 5
@@ -2595,6 +2590,16 @@
      "value": 5
     },
     {
+     "name": "Ludovic Ajorque",
+     "club": "Brest",
+     "value": 5
+    },
+    {
+     "name": "Amine El Ouazzani",
+     "club": "Angers",
+     "value": 5
+    },
+    {
      "name": "Thomas Jørgensen",
      "club": "Toulouse",
      "value": 4
@@ -2602,6 +2607,11 @@
     {
      "name": "Gessime Yassine",
      "club": "Strasbourg",
+     "value": 4
+    },
+    {
+     "name": "Matthis Abline",
+     "club": "AS Monaco",
      "value": 4
     },
     {
@@ -2617,16 +2627,6 @@
     {
      "name": "Ernest Nuamah",
      "club": "Lyon",
-     "value": 4
-    },
-    {
-     "name": "Sebastian Szymanski",
-     "club": "Stade Rennais",
-     "value": 4
-    },
-    {
-     "name": "Amine El Ouazzani",
-     "club": "Angers",
      "value": 4
     }
    ],
@@ -2647,6 +2647,11 @@
      "value": 5
     },
     {
+     "name": "Gessime Yassine",
+     "club": "Strasbourg",
+     "value": 4
+    },
+    {
      "name": "Amine Gouiri",
      "club": "Marseille",
      "value": 4
@@ -2657,18 +2662,23 @@
      "value": 4
     },
     {
-     "name": "Gessime Yassine",
-     "club": "Strasbourg",
-     "value": 4
+     "name": "Branco van den Boomen",
+     "club": "Angers",
+     "value": 3
     },
     {
-     "name": "Zachary Athekame",
-     "club": "Lyon",
+     "name": "Vanderson",
+     "club": "AS Monaco",
      "value": 3
     },
     {
      "name": "Pablo Pagis",
      "club": "Paris FC",
+     "value": 3
+    },
+    {
+     "name": "Zachary Athekame",
+     "club": "Lyon",
      "value": 3
     },
     {
@@ -2719,16 +2729,6 @@
     {
      "name": "Achraf Hakimi",
      "club": "Paris Saint-Germain",
-     "value": 3
-    },
-    {
-     "name": "Emerson",
-     "club": "Marseille",
-     "value": 3
-    },
-    {
-     "name": "Sebastian Nanasi",
-     "club": "Strasbourg",
      "value": 3
     }
    ]
@@ -2926,18 +2926,18 @@
    "currentTable": [
     "Galatasaray",
     "Trabzonspor",
-    "Besiktas",
     "Amed SFK",
+    "Besiktas",
     "Fenerbahce",
     "Istanbul Basaksehir",
-    "Kasimpasa",
     "Kocaelispor",
+    "Kasimpasa",
     "Caykur Rizespor",
     "Goztepe",
     "Çorum FK",
+    "Erzurum BB",
     "Konyaspor",
     "Genclerbirligi",
-    "Erzurum BB",
     "Alanyaspor",
     "Samsunspor",
     "Gaziantep FK",
@@ -2955,13 +2955,13 @@
      "value": 12
     },
     {
-     "name": "Adrian Benedyczak",
-     "club": "Kasimpasa",
+     "name": "Eldor Shomurodov",
+     "club": "Istanbul Basaksehir",
      "value": 9
     },
     {
-     "name": "Eldor Shomurodov",
-     "club": "Istanbul Basaksehir",
+     "name": "Adrian Benedyczak",
+     "club": "Kasimpasa",
      "value": 9
     },
     {
@@ -2970,14 +2970,19 @@
      "value": 9
     },
     {
+     "name": "Mason Greenwood",
+     "club": "Fenerbahce",
+     "value": 9
+    },
+    {
      "name": "Victor Osimhen",
      "club": "Galatasaray",
      "value": 9
     },
     {
-     "name": "Mason Greenwood",
+     "name": "Vedat Muriqi",
      "club": "Fenerbahce",
-     "value": 8
+     "value": 7
     },
     {
      "name": "Jesús Ramírez",
@@ -2990,18 +2995,13 @@
      "value": 7
     },
     {
-     "name": "Vedat Muriqi",
-     "club": "Fenerbahce",
-     "value": 7
+     "name": "Dia Saba",
+     "club": "Amed SFK",
+     "value": 6
     },
     {
      "name": "Ali Sowe",
      "club": "Caykur Rizespor",
-     "value": 6
-    },
-    {
-     "name": "Dia Saba",
-     "club": "Amed SFK",
      "value": 6
     },
     {
@@ -3020,12 +3020,12 @@
      "value": 5
     },
     {
-     "name": "Qazim Laçi",
-     "club": "Caykur Rizespor",
-     "value": 4
+     "name": "Samuel Ballet",
+     "club": "Amed SFK",
+     "value": 5
     },
     {
-     "name": "Emrecan Bulut",
+     "name": "Qazim Laçi",
      "club": "Caykur Rizespor",
      "value": 4
     },
@@ -3035,13 +3035,13 @@
      "value": 4
     },
     {
-     "name": "André Henrique",
-     "club": "Goztepe",
+     "name": "Emrecan Bulut",
+     "club": "Caykur Rizespor",
      "value": 4
     },
     {
-     "name": "Ernest Muçi",
-     "club": "Trabzonspor",
+     "name": "André Henrique",
+     "club": "Goztepe",
      "value": 4
     }
    ],
@@ -3052,14 +3052,19 @@
      "value": 6
     },
     {
+     "name": "Oguz Aydin",
+     "club": "Fenerbahce",
+     "value": 6
+    },
+    {
      "name": "Ernest Muçi",
      "club": "Trabzonspor",
      "value": 6
     },
     {
-     "name": "Oguz Aydin",
-     "club": "Fenerbahce",
-     "value": 5
+     "name": "Ivan Brnic",
+     "club": "Istanbul Basaksehir",
+     "value": 6
     },
     {
      "name": "Kerem Aktürkoglu",
@@ -3067,9 +3072,9 @@
      "value": 5
     },
     {
-     "name": "Ivan Brnic",
-     "club": "Istanbul Basaksehir",
-     "value": 5
+     "name": "Gift Orban",
+     "club": "Amed SFK",
+     "value": 4
     },
     {
      "name": "Mohamed Salah",
@@ -3077,13 +3082,8 @@
      "value": 4
     },
     {
-     "name": "Gift Orban",
-     "club": "Amed SFK",
-     "value": 4
-    },
-    {
-     "name": "Leandro Trossard",
-     "club": "Besiktas",
+     "name": "Deniz Turuc",
+     "club": "Konyaspor",
      "value": 4
     },
     {
@@ -3094,6 +3094,11 @@
     {
      "name": "Irfan Can Kahveci",
      "club": "Fenerbahce",
+     "value": 4
+    },
+    {
+     "name": "Leandro Trossard",
+     "club": "Besiktas",
      "value": 4
     },
     {
@@ -3112,23 +3117,13 @@
      "value": 3
     },
     {
+     "name": "Dia Saba",
+     "club": "Amed SFK",
+     "value": 3
+    },
+    {
      "name": "Lucas Torreira",
      "club": "Galatasaray",
-     "value": 3
-    },
-    {
-     "name": "Deniz Turuc",
-     "club": "Konyaspor",
-     "value": 3
-    },
-    {
-     "name": "Alexey Batrakov",
-     "club": "Galatasaray",
-     "value": 3
-    },
-    {
-     "name": "Furkan Soyalp",
-     "club": "Amed SFK",
      "value": 3
     },
     {
@@ -3137,13 +3132,18 @@
      "value": 3
     },
     {
+     "name": "Furkan Soyalp",
+     "club": "Amed SFK",
+     "value": 3
+    },
+    {
      "name": "Romelu Lukaku",
      "club": "Fenerbahce",
      "value": 3
     },
     {
-     "name": "Adedire Mebude",
-     "club": "Caykur Rizespor",
+     "name": "Alexey Batrakov",
+     "club": "Galatasaray",
      "value": 3
     }
    ]
