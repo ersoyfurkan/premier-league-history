@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T16:36:43.831Z",
+ "updatedAt": "2026-12-08T16:10:38.594Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -1561,10 +1561,10 @@
     "Monza",
     "Lecce",
     "Fiorentina",
+    "Venezia",
     "Sassuolo",
     "Udinese",
-    "Parma",
-    "Venezia"
+    "Parma"
    ],
    "scorers": [
     {
@@ -1603,6 +1603,11 @@
      "value": 7
     },
     {
+     "name": "Mateo Pellegrino",
+     "club": "Fiorentina",
+     "value": 6
+    },
+    {
      "name": "Milutin Osmajic",
      "club": "Genoa",
      "value": 6
@@ -1633,6 +1638,11 @@
      "value": 5
     },
     {
+     "name": "Daniel Maldini",
+     "club": "Cagliari",
+     "value": 5
+    },
+    {
      "name": "Matìas Soulè",
      "club": "AS Roma",
      "value": 5
@@ -1640,11 +1650,6 @@
     {
      "name": "Gustav Isaksen",
      "club": "Lazio",
-     "value": 5
-    },
-    {
-     "name": "Daniel Maldini",
-     "club": "Cagliari",
      "value": 5
     },
     {
@@ -1660,11 +1665,6 @@
     {
      "name": "Christian Pulisic",
      "club": "AC Milan",
-     "value": 5
-    },
-    {
-     "name": "Lautaro Martínez",
-     "club": "Internazionale",
      "value": 5
     }
    ],
@@ -1740,6 +1740,11 @@
      "value": 4
     },
     {
+     "name": "Antoine Hainaut",
+     "club": "Venezia",
+     "value": 3
+    },
+    {
      "name": "Ricardo Mangas",
      "club": "Monza",
      "value": 3
@@ -1762,11 +1767,6 @@
     {
      "name": "Federico Dimarco",
      "club": "Internazionale",
-     "value": 3
-    },
-    {
-     "name": "Matteo Politano",
-     "club": "Napoli",
      "value": 3
     }
    ]
@@ -2930,8 +2930,8 @@
     "Amed SFK",
     "Fenerbahce",
     "Istanbul Basaksehir",
-    "Kocaelispor",
     "Kasimpasa",
+    "Kocaelispor",
     "Caykur Rizespor",
     "Goztepe",
     "Çorum FK",
@@ -2960,13 +2960,13 @@
      "value": 10
     },
     {
-     "name": "Eldor Shomurodov",
-     "club": "Istanbul Basaksehir",
+     "name": "Adrian Benedyczak",
+     "club": "Kasimpasa",
      "value": 9
     },
     {
-     "name": "Adrian Benedyczak",
-     "club": "Kasimpasa",
+     "name": "Eldor Shomurodov",
+     "club": "Istanbul Basaksehir",
      "value": 9
     },
     {
@@ -2985,13 +2985,13 @@
      "value": 7
     },
     {
-     "name": "Vedat Muriqi",
-     "club": "Fenerbahce",
+     "name": "Juan",
+     "club": "Goztepe",
      "value": 7
     },
     {
-     "name": "Juan",
-     "club": "Goztepe",
+     "name": "Vedat Muriqi",
+     "club": "Fenerbahce",
      "value": 7
     },
     {
@@ -3008,6 +3008,11 @@
      "name": "Ali Sowe",
      "club": "Caykur Rizespor",
      "value": 6
+    },
+    {
+     "name": "André Henrique",
+     "club": "Goztepe",
+     "value": 5
     },
     {
      "name": "Baris Alper Yilmaz",
@@ -3037,11 +3042,6 @@
     {
      "name": "Oguz Aydin",
      "club": "Fenerbahce",
-     "value": 4
-    },
-    {
-     "name": "Emrecan Bulut",
-     "club": "Caykur Rizespor",
      "value": 4
     }
    ],
@@ -3112,6 +3112,11 @@
      "value": 4
     },
     {
+     "name": "Cláudio Winck",
+     "club": "Kasimpasa",
+     "value": 3
+    },
+    {
      "name": "Rayan Raveloson",
      "club": "Amed SFK",
      "value": 3
@@ -3139,11 +3144,6 @@
     {
      "name": "Jakub Kaluzinski",
      "club": "Istanbul Basaksehir",
-     "value": 3
-    },
-    {
-     "name": "Furkan Soyalp",
-     "club": "Amed SFK",
      "value": 3
     }
    ]
