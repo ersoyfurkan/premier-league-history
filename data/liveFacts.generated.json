@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-09T18:39:51.922Z",
+ "updatedAt": "2026-12-10T20:32:22.956Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -960,9 +960,9 @@
     "Atlético Madrid",
     "Real Betis",
     "Sevilla",
+    "Athletic Club",
     "Real Sociedad",
     "Villarreal",
-    "Athletic Club",
     "Alavés",
     "Racing Santander",
     "Osasuna",
@@ -1048,6 +1048,11 @@
      "value": 6
     },
     {
+     "name": "Álex Berenguer",
+     "club": "Athletic Club",
+     "value": 6
+    },
+    {
      "name": "Fer Niño",
      "club": "Elche",
      "value": 6
@@ -1065,11 +1070,6 @@
     {
      "name": "Jude Bellingham",
      "club": "Real Madrid",
-     "value": 5
-    },
-    {
-     "name": "Álex Berenguer",
-     "club": "Athletic Club",
      "value": 5
     },
     {
@@ -1095,6 +1095,11 @@
      "value": 6
     },
     {
+     "name": "Álex Berenguer",
+     "club": "Athletic Club",
+     "value": 6
+    },
+    {
      "name": "Alberto Moleiro",
      "club": "Villarreal",
      "value": 6
@@ -1117,11 +1122,6 @@
     {
      "name": "Mikel Oyarzabal",
      "club": "Real Sociedad",
-     "value": 5
-    },
-    {
-     "name": "Álex Berenguer",
-     "club": "Athletic Club",
      "value": 5
     },
     {
@@ -1155,6 +1155,11 @@
      "value": 4
     },
     {
+     "name": "Iñaki Williams",
+     "club": "Athletic Club",
+     "value": 4
+    },
+    {
      "name": "Ángel Pérez",
      "club": "Alavés",
      "value": 4
@@ -1172,11 +1177,6 @@
     {
      "name": "Giuliano Simeone",
      "club": "Atlético Madrid",
-     "value": 3
-    },
-    {
-     "name": "Yan Diomande",
-     "club": "Real Madrid",
      "value": 3
     }
    ]
