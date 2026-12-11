@@ -2,7 +2,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextRequest, NextResponse } from "next/server";
 import { searchBattleshipPlayers } from "@/data/footballBattleship";
 import {
-  applyBattleshipAction, battleshipSideOf, battleshipView, isBattleshipComp,
+  applyBattleshipAction, battleshipSideOf, expireBattleshipTurn, battleshipView, isBattleshipComp,
   joinBattleshipGame, newBattleshipGame, validBattleshipPlacement,
   type BattleshipAction, type BattleshipState,
 } from "@/lib/footballBattleship";
@@ -51,6 +51,7 @@ async function get(request: NextRequest) {
   if (!room) return json({ error: "Room not found or expired." }, 404);
   const side = battleshipSideOf(room.state, token);
   if (!side) return json({ error: "You are not in this room." }, 403);
+  if (expireBattleshipTurn(room.state)) await save(env.DB, code, room.state, room.version);
   return json({ view: battleshipView(room.state, side) });
 }
 
@@ -102,7 +103,12 @@ async function post(request: NextRequest) {
   if (!validCode(code)) return json({ error: "Enter a valid six-character room code." }, 400);
   const room = await load(db, code);
   if (!room) return json({ error: "Room not found or expired." }, 404);
-  const { state, version } = room;
+  const { state } = room;
+  let version = room.version;
+  if (expireBattleshipTurn(state)) {
+    if (!await save(db, code, state, version)) return json({ error: "The game changed. Refresh the board before trying again." }, 409);
+    version += 1;
+  }
   if (body.action === "join") {
     const token = crypto.randomUUID();
     const error = joinBattleshipGame(state, token);

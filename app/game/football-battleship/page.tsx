@@ -322,6 +322,23 @@ function Battle({ view, busy, attack }: { view: BattleshipView; busy: boolean; a
   );
 }
 
+function TurnTimer({ view }: { view: BattleshipView }) {
+  const [now, setNow] = useState(() => Date.now());
+  const [receivedAt, setReceivedAt] = useState(() => Date.now());
+  useEffect(() => { setReceivedAt(Date.now()); setNow(Date.now()); }, [view.revision, view.turnMsLeft]);
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(id);
+  }, []);
+  if (view.phase !== "playing" || view.turnMsLeft === null) return null;
+  const seconds = Math.max(0, Math.ceil((view.turnMsLeft - (now - receivedAt)) / 1000));
+  return (
+    <p data-testid="battleship-timer" className={`mt-2 font-mono text-lg font-bold ${seconds <= 10 ? "text-warning" : ""}`}>
+      {view.turn === view.you ? "Choose a player within" : `${sideLabel(view.turn)} has`} {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+    </p>
+  );
+}
+
 function BattleshipClient({ comp, code }: { comp: Competition; code: string }) {
   const router = useRouter();
   const [view, setView] = useState<BattleshipView | null>(null);
@@ -475,6 +492,7 @@ function BattleshipClient({ comp, code }: { comp: Competition; code: string }) {
                     : `Wait for ${sideLabel(view.turn)} to answer. You cannot fire yet.`
                     : "Both players must lock their fleets before the first turn."}
               </p>
+              <TurnTimer view={view} />
             </section>
             {view.notice && <p role="status" className="mt-3 rounded-xl border border-primary/30 bg-surface p-4">{view.notice}</p>}
             {(view.phase === "waiting" || view.phase === "placing") ? (

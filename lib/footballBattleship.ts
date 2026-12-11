@@ -4,6 +4,7 @@ import {
 import { COMPETITION_LABELS, type Competition } from "@/lib/competitions";
 
 export const BATTLESHIP_SIZE = 8;
+export const BATTLESHIP_TURN_MS = 60_000;
 export const BATTLESHIP_SHIP_SIZES = [2, 3, 4] as const;
 export type BattleshipSide = "p1" | "p2";
 export type ShipPlacement = { size: 2 | 3 | 4; start: number; vertical: boolean };
@@ -30,6 +31,7 @@ export type BattleshipView = {
   shots: Shot[];
   notice: string | null;
   rematch: Record<BattleshipSide, boolean>;
+  turnMsLeft: number | null;
 };
 export type BattleshipState = {
   gameId: string;
@@ -46,6 +48,7 @@ export type BattleshipState = {
   shots: Shot[];
   notice: string | null;
   rematch: Record<BattleshipSide, boolean>;
+  turnDeadline?: number | null;
 };
 export type BattleshipAction =
   | { action: "place"; ships: ShipPlacement[] }
@@ -108,6 +111,17 @@ export function battleshipAttackBoard(state: BattleshipState, side: BattleshipSi
   return side === "p2" ? state.opponentBoard ?? state.board : state.board;
 }
 
+export function expireBattleshipTurn(state: BattleshipState, now = Date.now()): boolean {
+  if (state.phase !== "playing") return false;
+  if (!state.turnDeadline) { state.turnDeadline = now + BATTLESHIP_TURN_MS; return true; }
+  if (now < state.turnDeadline) return false;
+  state.notice = `${state.turn === "p1" ? "Player 1" : "Player 2"} ran out of time. The turn passes.`;
+  state.turn = other(state.turn);
+  state.turnDeadline = now + BATTLESHIP_TURN_MS;
+  state.revision += 1;
+  return true;
+}
+
 export function battleshipView(state: BattleshipState, you: BattleshipSide): BattleshipView {
   const opponent = other(you);
   const own = battleshipClues(state.comp, battleshipAttackBoard(state, opponent));
@@ -121,6 +135,7 @@ export function battleshipView(state: BattleshipState, you: BattleshipSide): Bat
     ownShips: state.ships[you] ?? [],
     opponentShips: state.phase === "finished" ? state.ships[opponent] : null,
     shots: state.shots, notice: state.notice, rematch: state.rematch,
+    turnMsLeft: state.phase === "playing" && state.turnDeadline ? Math.max(0, state.turnDeadline - Date.now()) : null,
   };
 }
 
@@ -134,6 +149,7 @@ export function applyBattleshipAction(
     return "The game changed. Refresh the board before trying again.";
   }
   if (side === "p2" && !state.p2Token) return "Wait for an opponent to join.";
+  const now = Date.now();
   if (action.action === "place") {
     if (state.phase !== "waiting" && state.phase !== "placing") return "Fleet placement is closed.";
     if (state.ships[side]) return "Your fleet is already committed.";
@@ -145,6 +161,7 @@ export function applyBattleshipAction(
       state.phase = "playing";
       state.turn = crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? "p1" : "p2";
       state.notice = "Both fleets are ready. Battle begins!";
+      state.turnDeadline = now + BATTLESHIP_TURN_MS;
     }
   } else if (action.action === "rematch") {
     if (state.phase !== "finished") return "Finish this battle before requesting a rematch.";
@@ -161,6 +178,7 @@ export function applyBattleshipAction(
       state.shots = [];
       state.notice = null;
       state.rematch = { p1: false, p2: false };
+      state.turnDeadline = null;
     }
   } else {
     if (state.phase !== "playing") return "The battle is not in progress.";
@@ -189,6 +207,7 @@ export function applyBattleshipAction(
       }
     }
   }
+  state.turnDeadline = state.phase === "playing" ? now + BATTLESHIP_TURN_MS : null;
   state.revision += 1;
   return null;
 }
