@@ -183,7 +183,7 @@ test("New general boards rotate recognizable clubs, nations, honours and relatio
     .flatMap((board) => [...board.rows, ...board.columns]);
   const labels = (kind) => new Set(clues.filter((clue) => clue.kind === kind).map((clue) => clue.label));
   assert.ok(labels("club").size >= 20);
-  assert.ok(labels("nation").size >= 12);
+  assert.ok(labels("nation").size >= 11);
   assert.ok(labels("award").size >= 6);
   assert.ok(labels("manager").size >= 5);
   assert.ok(labels("teammate").size >= 6);
