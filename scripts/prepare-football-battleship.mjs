@@ -27,7 +27,8 @@ const random = () => {
 const shuffle = (items) => items.map((value) => ({ value, rank: random() }))
   .sort((a, b) => a.rank - b.rank).map(({ value }) => value);
 const intersect = (first, second) => first.filter((id) => second.has(id));
-const VARIANTS = 12;
+const VARIANTS = 24;
+const MIN_GENERAL_CLUB_PLAYERS = 100;
 const squadOf = (clue) => ["manager", "teammate"].includes(clue.kind) ? clue.label.match(/\(([^)]*)\)\s*$/)?.[1] : undefined;
 // Two clues are redundant when they describe the same squad or when most of the smaller set sits inside the other.
 const redundant = (a, b) => {
@@ -57,6 +58,7 @@ function candidates(comp, prepared) {
   for (const { clue, members: indices } of [...prepared.pool, ...prepared.nations]) {
     const kind = kindOf(clue);
     if (!kind || !indices.length) continue;
+    if (comp === "general" && kind === "club" && indices.length < MIN_GENERAL_CLUB_PLAYERS) continue;
     if ((kind === "club" || kind === "nation") && !clue.badge) {
       throw new Error(`Missing ${kind} logo: ${clue.label}`);
     }

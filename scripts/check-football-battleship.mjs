@@ -83,7 +83,7 @@ test("All eleven scopes have mixed single-category 8x8 boards, unique clubs/nati
       awardPlayerKey(prepared.records[source.facts[index]].name),
     ))]));
     const scoped = new Set(source.facts.map((id) => awardPlayerKey(prepared.records[id].name)));
-    assert.ok(variants.length >= BATTLESHIP_LEGACY_VARIANTS + 8);
+    assert.ok(variants.length >= BATTLESHIP_LEGACY_VARIANTS + 20);
     const kinds = new Set();
     let hasBallon = false;
     for (const [variant, board] of variants.entries()) {
@@ -102,6 +102,9 @@ test("All eleven scopes have mixed single-category 8x8 boards, unique clubs/nati
         if (comp === "general") {
           const clubs = clues.filter((clue) => clue.kind === "club").length;
           assert.ok(clubs >= 5 && clubs <= 7, `general: ${clubs} club clues`);
+          for (const clue of clues.filter((item) => item.kind === "club")) {
+            assert.ok((byClue.get(clue.label)?.size ?? 0) >= 100, `general: difficult club clue ${clue.label}`);
+          }
           for (const kind of ["nation", "award", "trophy", "manager", "teammate"]) {
             assert.ok(clues.filter((clue) => clue.kind === kind).length < clubs, `general: ${kind} exceeds clubs`);
           }
@@ -179,8 +182,8 @@ test("New general boards rotate recognizable clubs, nations, honours and relatio
   const clues = BATTLESHIP_BOARDS.general.slice(BATTLESHIP_LEGACY_VARIANTS)
     .flatMap((board) => [...board.rows, ...board.columns]);
   const labels = (kind) => new Set(clues.filter((clue) => clue.kind === kind).map((clue) => clue.label));
-  assert.ok(labels("club").size >= 10);
-  assert.ok(labels("nation").size >= 8);
+  assert.ok(labels("club").size >= 20);
+  assert.ok(labels("nation").size >= 12);
   assert.ok(labels("award").size >= 6);
   assert.ok(labels("manager").size >= 5);
   assert.ok(labels("teammate").size >= 6);
