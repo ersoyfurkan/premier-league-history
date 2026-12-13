@@ -1,9 +1,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import "./register-data.mjs";
 import { awardPlayerKey } from "../data/footballNames.ts";
+import { NATION_INFO } from "../data/nations.ts";
 
 const source = JSON.parse(readFileSync(new URL("../data/quizFootball.generated.json", import.meta.url), "utf8"));
 const awardSource = JSON.parse(readFileSync(new URL("../data/individualAwards.generated.json", import.meta.url), "utf8"));
+const nationCrests = JSON.parse(readFileSync(new URL("../data/nationCrests.generated.json", import.meta.url), "utf8")).crests;
 const awardById = new Map(awardSource.awards.map((award) => [award.id, award]));
 const output = new URL("../data/footballBattleship.generated.json", import.meta.url);
 const previous = JSON.parse(readFileSync(output, "utf8"));
@@ -28,7 +30,8 @@ const shuffle = (items) => items.map((value) => ({ value, rank: random() }))
   .sort((a, b) => a.rank - b.rank).map(({ value }) => value);
 const intersect = (first, second) => first.filter((id) => second.has(id));
 const VARIANTS = 24;
-const MIN_GENERAL_CLUB_PLAYERS = 100;
+const MIN_GENERAL_CLUB_PLAYERS = 50;
+const MIN_GENERAL_NATION_PLAYERS = 8;
 const squadOf = (clue) => ["manager", "teammate"].includes(clue.kind) ? clue.label.match(/\(([^)]*)\)\s*$/)?.[1] : undefined;
 // Two clues are redundant when they describe the same squad or when most of the smaller set sits inside the other.
 const redundant = (a, b) => {
@@ -55,10 +58,26 @@ const kindOf = (clue) => {
 function candidates(comp, prepared) {
   const conditions = [];
   const identities = new Set();
-  for (const { clue, members: indices } of [...prepared.pool, ...prepared.nations]) {
+  const extraNations = comp === "general" ? Object.entries(NATION_INFO).flatMap(([code, [name]]) => {
+    const members = prepared.facts.flatMap((factIndex, index) =>
+      source.records[factIndex].nat.includes(code) ? [index] : [],
+    );
+    return members.length >= MIN_GENERAL_NATION_PLAYERS
+      ? [{
+          clue: {
+            label: `${name} international`,
+            badge: nationCrests[name]?.src,
+            badgeAlt: `${name} national team crest`,
+          },
+          members,
+        }]
+      : [];
+  }) : [];
+  for (const { clue, members: indices } of [...prepared.pool, ...prepared.nations, ...extraNations]) {
     const kind = kindOf(clue);
     if (!kind || !indices.length) continue;
     if (comp === "general" && kind === "club" && indices.length < MIN_GENERAL_CLUB_PLAYERS) continue;
+    if (comp === "general" && kind === "nation" && indices.length < MIN_GENERAL_NATION_PLAYERS) continue;
     if ((kind === "club" || kind === "nation") && !clue.badge) {
       throw new Error(`Missing ${kind} logo: ${clue.label}`);
     }
@@ -109,10 +128,19 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
     return redundantMemo.get(key);
   };
   const variants = [];
+  const variantLimit = comp === "general" ? 48 : VARIANTS;
   const covered = new Set();
+  const strictGeneralVariants = [];
   let minAnswers = 2;
   for (const [level, limit] of LEVELS) {
-  if (variants.length >= 8) break;
+  if (variants.length >= 8) {
+    if (comp === "general" && level === 1 && strictGeneralVariants.length === 0) {
+      strictGeneralVariants.push(...variants);
+    } else {
+      break;
+    }
+  }
+  const passVariantLimit = comp === "general" && level === 1 ? 8 : variantLimit;
   minAnswers = level;
   ratioLimit = limit;
   redundantMemo.clear();
@@ -127,8 +155,27 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
     const { id, label, kind, identity, badge, badgeAlt, badgeFallback, awardIds, reference, source } = pool[index];
     return { id, label, kind, identity, badge, badgeAlt, badgeFallback, awardIds, reference, source };
   };
+  const byId = new Map(pool.map((item, index) => [item.id, index]));
+  const add = (rows, columns, minimum = minAnswers) => {
+      const all = [...rows, ...columns];
+      if (new Set(all).size !== 16) return;
+      const counts = Object.fromEntries(kinds.map((kind) => [kind, all.filter((index) => pool[index].kind === kind).length]));
+      if (counts.club < 5 || counts.club > 7 || counts.nation < 2 ||
+          kinds.some((kind) => !counts[kind] || (kind !== "club" && counts[kind] >= counts.club))) return;
+      if ([rows, columns].some((axis) => axis.some((item, index) =>
+        axis.slice(index + 1).some((other) => redundantAt(item, other))))) return;
+      if (rows.some((row) => columns.some((column) =>
+        intersect(pool[row].members, pool[column].set).length < minimum,
+      ))) return;
+      const signature = [...rows].sort((a, b) => a - b).join(",") + ":" + [...columns].sort((a, b) => a - b).join(",");
+      if (signatures.has(signature)) return;
+      signatures.add(signature);
+      variants.push({ rows: rows.map(clue), columns: columns.map(clue),
+        answers: rows.flatMap((row) => columns.map((column) => intersect(pool[row].members, pool[column].set))) });
+      for (const index of all) usage.set(index, uses(index) + 1);
+      for (const index of all) covered.add(pool[index].kind);
+  };
   if (comp === "general" && level === 2) {
-    const byId = new Map(pool.map((item, index) => [item.id, index]));
     const seeds = previous.competitions.general.slice(16, 24).map((board) => {
       const indices = (clues) => clues.map(({ id }) => {
         const index = byId.get(id);
@@ -137,28 +184,11 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
       });
       return { rows: indices(board.rows), columns: indices(board.columns) };
     });
-    const add = (rows, columns) => {
-      const all = [...rows, ...columns];
-      if (new Set(all).size !== 16) return;
-      const counts = Object.fromEntries(kinds.map((kind) => [kind, all.filter((index) => pool[index].kind === kind).length]));
-      if (counts.club < 5 || counts.club > 7 || counts.nation < 2 ||
-          kinds.some((kind) => !counts[kind] || (kind !== "club" && counts[kind] >= counts.club))) return;
-      if ([rows, columns].some((axis) => axis.some((item, index) =>
-        axis.slice(index + 1).some((other) => redundantAt(item, other))))) return;
-      if (rows.some((row) => columns.some((column) => !compatible[row].includes(column)))) return;
-      const signature = [...rows].sort((a, b) => a - b).join(",") + ":" + [...columns].sort((a, b) => a - b).join(",");
-      if (signatures.has(signature)) return;
-      signatures.add(signature);
-      variants.push({ rows: rows.map(clue), columns: columns.map(clue),
-        answers: rows.flatMap((row) => columns.map((column) => intersect(pool[row].members, pool[column].set))) });
-      for (const index of all) usage.set(index, uses(index) + 1);
-      for (const index of all) covered.add(pool[index].kind);
-    };
     for (const seed of seeds) add(seed.rows, seed.columns);
     const ordered = [...seeds].sort((a, b) =>
       Number(b.rows.concat(b.columns).some((index) => /2021-2025 Copa America champion/.test(pool[index].label))) -
       Number(a.rows.concat(a.columns).some((index) => /2021-2025 Copa America champion/.test(pool[index].label))));
-    for (let round = 0; round < 3 && variants.length < VARIANTS; round += 1) {
+    for (let round = 0; round < 3 && variants.length < passVariantLimit; round += 1) {
       for (const seed of ordered) {
         const before = variants.length;
         for (const side of shuffle(["rows", "columns"])) {
@@ -173,27 +203,67 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
           }
           if (variants.length > before) break;
         }
-        if (variants.length >= VARIANTS) break;
+        if (variants.length >= passVariantLimit) break;
       }
     }
   }
-  for (let attempt = 0; attempt < 12000 && variants.length < VARIANTS; attempt += 1) {
+  const nationSeeds = pool.map((_, index) => index)
+    .filter((index) => pool[index].kind === "nation" &&
+      pool[index].members.length >= MIN_GENERAL_NATION_PLAYERS && compatible[index].length >= 8 &&
+      independentCount(compatible[index]) >= 8)
+    .sort((a, b) => uses(a) - uses(b) || pool[b].members.length - pool[a].members.length);
+  const clubSeeds = pool.map((_, index) => index)
+    .filter((index) => pool[index].kind === "club" &&
+      pool[index].members.length >= MIN_GENERAL_CLUB_PLAYERS && compatible[index].length >= 8 &&
+      independentCount(compatible[index]) >= 8)
+    .sort((a, b) => uses(a) - uses(b) || pool[b].members.length - pool[a].members.length);
+  for (let attempt = 0; attempt < 12000 && variants.length < passVariantLimit; attempt += 1) {
     const rows = [];
     let columns = pool.map((_, index) => index);
     const missing = kinds.filter((kind) => !covered.has(kind));
     const desired = (missing.length ? missing : kinds)[attempt % (missing.length || kinds.length)];
     const order = shuffle(pool.map((_, index) => index));
-    const seedNation = order.filter((index) => pool[index].kind === "nation" && compatible[index].length >= 8)
-      .sort((a, b) => comp === "general" ? uses(a) - uses(b) : 0)[0];
+    const unusedNations = nationSeeds.filter((index) =>
+      !variants.some((board) => [...board.rows, ...board.columns].some(({ id }) => id === pool[index].id)),
+    );
+    const unusedClubs = clubSeeds.filter((index) =>
+      !variants.some((board) => [...board.rows, ...board.columns].some(({ id }) => id === pool[index].id)),
+    );
+    const seedNation = comp === "general" && unusedNations.length
+      ? unusedNations[attempt % unusedNations.length]
+      : order.filter((index) => pool[index].kind === "nation" && compatible[index].length >= 8)
+        .sort((a, b) => comp === "general" ? uses(a) - uses(b) : 0)[0];
+    const seedClub = comp === "general" && unusedClubs.length
+      ? unusedClubs[attempt % unusedClubs.length]
+      : undefined;
+    const secondNations = comp === "general" && seedNation !== undefined
+      ? pool.map((_, index) => index).filter((index) =>
+        index !== seedNation && pool[index].kind === "nation" &&
+        pool[index].members.length >= MIN_GENERAL_NATION_PLAYERS &&
+        !redundant(pool[seedNation], pool[index]) &&
+        compatible[seedNation].filter((column) => compatible[index].includes(column)).length >= 8 &&
+        independentCount(compatible[seedNation].filter((column) => compatible[index].includes(column))) >= 8,
+      ).sort((a, b) =>
+        Number(!unusedNations.includes(a)) - Number(!unusedNations.includes(b)) ||
+        uses(a) - uses(b) || pool[b].members.length - pool[a].members.length,
+      )
+      : [];
+    const secondNation = secondNations.length ? secondNations[attempt % secondNations.length] : undefined;
+    if (seedNation !== undefined && secondNation !== undefined) {
+      rows.push(seedNation, secondNation);
+      columns = compatible[seedNation].filter((index) =>
+        compatible[secondNation].includes(index) && !rows.includes(index),
+      );
+    }
     const nationalTrophy = comp === "general" && attempt % 3 === 0
       ? order.find((index) => /2021-2025 (?:European|Copa America) champion/.test(pool[index].label)
         && uses(index) === 0 && compatible[index].length >= 8)
       : undefined;
-    const seedClue = nationalTrophy ?? seedNation;
+    const seedClue = nationalTrophy ?? (attempt % 3 === 0 ? seedClub : undefined) ?? seedNation;
     const priority = (index) => index === seedClue ? 2 : pool[index].kind === desired ? 1 : 0;
     order.sort((a, b) => priority(b) - priority(a));
-    for (let step = 0; step < 8; step += 1) {
-      const options = [];
+    for (let step = rows.length; step < 8; step += 1) {
+      let options = [];
       const rowClubs = rows.filter((index) => pool[index].kind === "club").length;
       for (const row of order) {
         if (rows.includes(row) || rows.some((other) => redundant(pool[row], pool[other]))) continue;
@@ -202,6 +272,10 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
         const allowed = new Set(compatible[row]);
         const next = columns.filter((index) => allowed.has(index) && index !== row);
         if (next.length >= 8 && independentCount(next) >= 8) options.push({ row, next });
+      }
+      if (comp === "general" && step < 6 && rows.filter((index) => pool[index].kind === "nation").length === 1) {
+        const secondNation = options.filter(({ row }) => pool[row].kind === "nation");
+        if (secondNation.length) options = secondNation;
       }
       if (!options.length) break;
       let choice;
@@ -254,7 +328,51 @@ for (const [comp, prepared] of Object.entries(source.competitions)) {
     for (const index of [...rows, ...picked]) usage.set(index, uses(index) + 1);
     usedKinds.forEach((kind) => covered.add(kind));
   }
+  if (comp === "general" && variants.length < passVariantLimit) {
+    const baseVariants = [...variants];
+    const targets = Object.fromEntries(["nation", "club"].map((kind) => [kind,
+      pool.map((_, index) => index).filter((index) =>
+        pool[index].kind === kind &&
+        (kind !== "club" || pool[index].members.length >= MIN_GENERAL_CLUB_PLAYERS) &&
+        (kind !== "nation" || pool[index].members.length >= MIN_GENERAL_NATION_PLAYERS),
+      ).sort((a, b) => uses(a) - uses(b) || pool[b].members.length - pool[a].members.length),
+    ]));
+    const orderedTargets = Array.from(
+      { length: Math.max(targets.nation.length, targets.club.length) },
+      (_, index) => [targets.nation[index], targets.club[index]],
+    ).flat().filter((index) => index !== undefined);
+    for (const target of orderedTargets) {
+      if (variants.length >= passVariantLimit) break;
+      if (variants.some((board) => [...board.rows, ...board.columns].some(({ id }) => id === pool[target].id))) continue;
+      let added = false;
+      for (const board of baseVariants) {
+        const axes = [
+          board.rows.map(({ id }) => byId.get(id)),
+          board.columns.map(({ id }) => byId.get(id)),
+        ];
+        for (let axisIndex = 0; axisIndex < axes.length && !added && variants.length < passVariantLimit; axisIndex += 1) {
+          for (let position = 0; position < axes[axisIndex].length; position += 1) {
+            const currentKind = pool[axes[axisIndex][position]].kind;
+            if ((currentKind !== pool[target].kind &&
+                !(pool[target].kind === "nation" && currentKind === "club")) ||
+              axes.some((axis) => axis.includes(target))) continue;
+            const rows = [...axes[0]];
+            const columns = [...axes[1]];
+            (axisIndex === 0 ? rows : columns)[position] = target;
+            const count = variants.length;
+            add(rows, columns, pool[target].kind === "nation" ? 1 : minAnswers);
+            if (variants.length > count) {
+              added = true;
+              break;
+            }
+          }
+        }
+        if (added || variants.length >= passVariantLimit) break;
+      }
+    }
   }
+  }
+  if (strictGeneralVariants.length) variants.unshift(...strictGeneralVariants);
   if (variants.length < 8) {
     throw new Error(`Could not prepare mixed ${comp} boards (${variants.length}; categories ${[...covered]})`);
   }

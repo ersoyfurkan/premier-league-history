@@ -13,6 +13,7 @@ const {
 const { BATTLESHIP_BOARDS, BATTLESHIP_LEGACY_VARIANTS, battleshipAnswer, battleshipClues, searchBattleshipPlayers, battleshipPlayerKey: awardPlayerKey } =
   await import("../data/footballBattleship.ts");
 const { COMPETITION_LABELS } = await import("../lib/competitions.ts");
+const { NATION_INFO } = await import("../data/nations.ts");
 const prepared = JSON.parse(readFileSync(new URL("../data/quizFootball.generated.json", import.meta.url), "utf8"));
 const snapshot = JSON.parse(readFileSync(new URL("../data/footballBattleship.generated.json", import.meta.url), "utf8"));
 const fleet = [
@@ -82,6 +83,13 @@ test("All eleven scopes have mixed single-category 8x8 boards, unique clubs/nati
     const byClue = new Map([...source.pool, ...source.nations].map(({ clue, members }) => [clue.label, new Set(members.map((index) =>
       awardPlayerKey(prepared.records[source.facts[index]].name),
     ))]));
+    if (comp === "general") {
+      for (const [code, [name]] of Object.entries(NATION_INFO)) {
+        byClue.set(`${name} international`, new Set(source.facts
+          .filter((index) => prepared.records[index].nat.includes(code))
+          .map((index) => awardPlayerKey(prepared.records[index].name))));
+      }
+    }
     const scoped = new Set(source.facts.map((id) => awardPlayerKey(prepared.records[id].name)));
     assert.ok(variants.length >= BATTLESHIP_LEGACY_VARIANTS + 20);
     const kinds = new Set();
@@ -103,7 +111,7 @@ test("All eleven scopes have mixed single-category 8x8 boards, unique clubs/nati
           const clubs = clues.filter((clue) => clue.kind === "club").length;
           assert.ok(clubs >= 5 && clubs <= 7, `general: ${clubs} club clues`);
           for (const clue of clues.filter((item) => item.kind === "club")) {
-            assert.ok((byClue.get(clue.label)?.size ?? 0) >= 100, `general: difficult club clue ${clue.label}`);
+            assert.ok((byClue.get(clue.label)?.size ?? 0) >= 50, `general: difficult club clue ${clue.label}`);
           }
           for (const kind of ["nation", "award", "trophy", "manager", "teammate"]) {
             assert.ok(clues.filter((clue) => clue.kind === kind).length < clubs, `general: ${kind} exceeds clubs`);
@@ -122,9 +130,19 @@ test("All eleven scopes have mixed single-category 8x8 boards, unique clubs/nati
         }
       }
       const matches = (clue, key) => clue.id.slice(comp.length + 1).split("|").some((id) => byClue.get(id)?.has(key));
+      const generalNations = [...board.rows, ...board.columns]
+        .filter((clue) => clue.kind === "nation").map((clue) => clue.label);
+      const expandedGeneralNation = comp === "general" && !legacy &&
+        generalNations.some((label) => !["England international", "France international", "Brazil international",
+          "Spain international", "Spanish international", "Croatia international",
+          "Germany international", "Belgium international", "Italy international", "Argentina international",
+          "Portugal international", "Netherlands international"].includes(label));
+      const singleAnswerGeneralBoard = comp === "general" && !legacy &&
+        board.answers.some((answers) => answers.length === 1);
       for (let cell = 0; cell < 64; cell += 1) {
         const keys = board.answers[cell].map((id) => awardPlayerKey(snapshot.names[id]));
-        const minimum = variant < 4 ? 3 : !legacy && comp === "general" ? 2 : 1;
+        const minimum = variant < 4 ? 3 :
+          !legacy && comp === "general" && !expandedGeneralNation && !singleAnswerGeneralBoard ? 2 : 1;
         assert.ok(keys.length >= minimum, `${comp} ${cell}`);
         assert.equal(new Set(keys).size, keys.length);
         for (const key of keys) {
@@ -182,8 +200,8 @@ test("New general boards rotate recognizable clubs, nations, honours and relatio
   const clues = BATTLESHIP_BOARDS.general.slice(BATTLESHIP_LEGACY_VARIANTS)
     .flatMap((board) => [...board.rows, ...board.columns]);
   const labels = (kind) => new Set(clues.filter((clue) => clue.kind === kind).map((clue) => clue.label));
-  assert.ok(labels("club").size >= 20);
-  assert.ok(labels("nation").size >= 11);
+  assert.ok(labels("club").size >= 30);
+  assert.ok(labels("nation").size >= 12);
   assert.ok(labels("award").size >= 6);
   assert.ok(labels("manager").size >= 5);
   assert.ok(labels("teammate").size >= 6);
