@@ -302,6 +302,7 @@ function Battle({ view, busy, attack }: { view: BattleshipView; busy: boolean; a
             }}>
               <h3 className="font-bold">Target {coordinate(selected)}</h3>
               <p className="text-sm text-fore-muted">Name a footballer matching both criteria: <strong>{view.rows[Math.floor(selected / 8)].label}</strong>; <strong>{view.columns[selected % 8].label}</strong>.</p>
+              {view.hints[selected] && <p role="status" className="rounded-lg border border-primary/30 bg-primary-dim p-3 text-sm text-primary">{view.hints[selected]}</p>}
               <PlayerSearch key={selected} value={answer} onChange={setAnswer} disabled={!canAttack} />
               <button type="submit" className="btn-primary w-full" disabled={!canAttack || !answer.trim()}>Answer and fire</button>
             </form>

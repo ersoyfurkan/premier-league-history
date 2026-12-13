@@ -1,5 +1,6 @@
 import {
-  BATTLESHIP_AWARDS_CHECKED_AT, battleshipAnswer, battleshipClues, newBattleshipBoard, type BattleshipBoard, type BattleshipClue,
+  BATTLESHIP_AWARDS_CHECKED_AT, battleshipAnswer, battleshipClues, battleshipHint, newBattleshipBoard,
+  type BattleshipBoard, type BattleshipClue,
 } from "@/data/footballBattleship";
 import { COMPETITION_LABELS, type Competition } from "@/lib/competitions";
 
@@ -29,6 +30,7 @@ export type BattleshipView = {
   ownShips: ShipPlacement[];
   opponentShips: ShipPlacement[] | null;
   shots: Shot[];
+  hints: Record<number, string>;
   notice: string | null;
   rematch: Record<BattleshipSide, boolean>;
   turnMsLeft: number | null;
@@ -46,6 +48,8 @@ export type BattleshipState = {
   opponentBoard?: BattleshipBoard;
   ships: Record<BattleshipSide, ShipPlacement[] | null>;
   shots: Shot[];
+  guessCounts?: Record<BattleshipSide, Record<string, number>>;
+  hints?: Record<BattleshipSide, Record<string, string>>;
   notice: string | null;
   rematch: Record<BattleshipSide, boolean>;
   turnDeadline?: number | null;
@@ -88,7 +92,8 @@ export function newBattleshipGame(comp: Competition, token: string): BattleshipS
   return {
     gameId: crypto.randomUUID(), revision: 0, comp, phase: "waiting", turn: "p1", winner: null,
     p1Token: token, p2Token: null, board, opponentBoard: newBattleshipBoard(comp, board.variant),
-    ships: { p1: null, p2: null }, shots: [], notice: null, rematch: { p1: false, p2: false },
+    ships: { p1: null, p2: null }, shots: [], guessCounts: { p1: {}, p2: {} }, hints: { p1: {}, p2: {} },
+    notice: null, rematch: { p1: false, p2: false },
   };
 }
 
@@ -134,7 +139,9 @@ export function battleshipView(state: BattleshipState, you: BattleshipSide): Bat
     awardsCheckedAt: BATTLESHIP_AWARDS_CHECKED_AT,
     ownShips: state.ships[you] ?? [],
     opponentShips: state.phase === "finished" ? state.ships[opponent] : null,
-    shots: state.shots, notice: state.notice, rematch: state.rematch,
+    shots: state.shots, hints: Object.fromEntries(Object.entries(state.hints?.[you] ?? {})
+      .map(([cell, hint]) => [Number(cell), hint])),
+    notice: state.notice, rematch: state.rematch,
     turnMsLeft: state.phase === "playing" && state.turnDeadline ? Math.max(0, state.turnDeadline - Date.now()) : null,
   };
 }
@@ -176,6 +183,8 @@ export function applyBattleshipAction(
       state.winner = null;
       state.ships = { p1: null, p2: null };
       state.shots = [];
+      state.guessCounts = { p1: {}, p2: {} };
+      state.hints = { p1: {}, p2: {} };
       state.notice = null;
       state.rematch = { p1: false, p2: false };
       state.turnDeadline = null;
@@ -186,9 +195,16 @@ export function applyBattleshipAction(
     if (!Number.isInteger(action.cell) || action.cell < 0 || action.cell >= 64) return "Choose a square on the board.";
     if (state.shots.some((shot) => shot.side === side && shot.cell === action.cell)) return "You have already fired at this square.";
     if (typeof action.answer !== "string" || !action.answer.trim() || action.answer.length > 100) return "Enter a footballer name.";
+    const guessCounts = state.guessCounts ?? (state.guessCounts = { p1: {}, p2: {} });
+    const hints = state.hints ?? (state.hints = { p1: {}, p2: {} });
+    const guesses = (guessCounts[side][action.cell] ?? 0) + 1;
+    guessCounts[side][action.cell] = guesses;
     const player = battleshipAnswer(state.comp, battleshipAttackBoard(state, side), action.cell, action.answer);
     if (!player) {
       // Wrong answers never inspect the hidden fleet or reserve a target square.
+      if (guesses % 3 === 0) {
+        hints[side][action.cell] = battleshipHint(state.comp, battleshipAttackBoard(state, side), action.cell, guesses / 3);
+      }
       state.notice = "That player does not match both clues. The turn passes.";
       state.turn = other(side);
     } else {

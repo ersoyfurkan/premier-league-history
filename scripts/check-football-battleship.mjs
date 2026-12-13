@@ -314,6 +314,21 @@ test("Wrong answers pass the turn without inspecting, exposing, or consuming the
   assert.equal(first.turn, "p1");
 });
 
+test("Every third wrong guess on a square gives only that player a hint", () => {
+  const state = ready();
+  const side = state.turn;
+  for (let attempt = 1; attempt <= 6; attempt += 1) {
+    state.turn = side;
+    assert.equal(play(state, side, { action: "attack", cell: 0, answer: "not a footballer" }), null);
+    const ownHints = battleshipView(state, side).hints;
+    const opponentHints = battleshipView(state, side === "p1" ? "p2" : "p1").hints;
+    if (attempt < 3) assert.deepEqual(ownHints, {});
+    if (attempt === 3) assert.match(ownHints[0], /starts with/);
+    if (attempt === 6) assert.match(ownHints[0], /ends with/);
+    assert.deepEqual(opponentHints, {});
+  }
+});
+
 test("Valid shots resolve hit, miss, sinking and all-nine victory; repeat shots and out-of-turn actions are rejected", () => {
   const state = ready();
   const attacker = state.turn;

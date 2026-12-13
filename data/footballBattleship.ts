@@ -66,3 +66,16 @@ export function battleshipAnswer(comp: Competition, board: BattleshipBoard, cell
   return BATTLESHIP_BOARDS[comp][board.variant].answers[row * 8 + column].includes(player)
     ? prepared.names[player] : null;
 }
+
+export function battleshipHint(comp: Competition, board: BattleshipBoard, cell: number, level: number): string {
+  const row = board.rows[Math.floor(cell / 8)];
+  const column = board.columns[cell % 8];
+  const answerIds = BATTLESHIP_BOARDS[comp][board.variant].answers[row * 8 + column];
+  const answer = prepared.names[answerIds[0]];
+  const letters = Array.from(answer);
+  const first = letters[0];
+  const last = letters[letters.length - 1];
+  if (level >= 3) return `Hint: one valid answer has ${letters.length} letters.`;
+  if (level >= 2) return `Hint: one valid answer starts with "${first}" and ends with "${last}".`;
+  return `Hint: one valid answer starts with "${first}".`;
+}
