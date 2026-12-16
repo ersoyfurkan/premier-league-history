@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T21:56:05.590Z",
+ "updatedAt": "2026-12-16T00:54:05.963Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -370,12 +370,12 @@
     "Brighton & Hove Albion",
     "Liverpool",
     "Brentford",
+    "Hull City",
     "Leeds United",
     "Chelsea",
     "Aston Villa",
     "Newcastle United",
     "AFC Bournemouth",
-    "Hull City",
     "Tottenham Hotspur",
     "Everton",
     "Nottingham Forest",
@@ -408,6 +408,11 @@
      "value": 7
     },
     {
+     "name": "Oliver McBurnie",
+     "club": "Hull City",
+     "value": 7
+    },
+    {
      "name": "Alexander Isak",
      "club": "Liverpool",
      "value": 7
@@ -435,11 +440,6 @@
     {
      "name": "Alysson",
      "club": "Aston Villa",
-     "value": 6
-    },
-    {
-     "name": "Oliver McBurnie",
-     "club": "Hull City",
      "value": 6
     },
     {
@@ -545,13 +545,13 @@
      "value": 4
     },
     {
-     "name": "Jaidon Anthony",
-     "club": "Brentford",
+     "name": "Andy Robertson",
+     "club": "Tottenham Hotspur",
      "value": 4
     },
     {
-     "name": "Andy Robertson",
-     "club": "Tottenham Hotspur",
+     "name": "Jaidon Anthony",
+     "club": "Brentford",
      "value": 4
     },
     {
@@ -967,8 +967,8 @@
     "Racing Santander",
     "Deportivo",
     "Osasuna",
-    "Rayo Vallecano",
     "Espanyol",
+    "Rayo Vallecano",
     "Valencia",
     "Celta Vigo",
     "Levante",
@@ -1008,13 +1008,13 @@
      "value": 10
     },
     {
-     "name": "Alejandro Grimaldo",
-     "club": "Atlético Madrid",
+     "name": "Roberto Fernández",
+     "club": "Espanyol",
      "value": 8
     },
     {
-     "name": "Roberto Fernández",
-     "club": "Espanyol",
+     "name": "Alejandro Grimaldo",
+     "club": "Atlético Madrid",
      "value": 8
     },
     {
@@ -1090,13 +1090,13 @@
      "value": 7
     },
     {
-     "name": "Alberto Moleiro",
-     "club": "Villarreal",
+     "name": "Javi Hernandez",
+     "club": "Espanyol",
      "value": 7
     },
     {
-     "name": "Javi Hernandez",
-     "club": "Espanyol",
+     "name": "Alberto Moleiro",
+     "club": "Villarreal",
      "value": 7
     },
     {
@@ -1125,7 +1125,7 @@
      "value": 5
     },
     {
-     "name": "Javier Guerra",
+     "name": "Javi Guerra",
      "club": "Valencia",
      "value": 5
     },
@@ -1580,7 +1580,7 @@
     {
      "name": "Nikola Krstovic",
      "club": "Atalanta",
-     "value": 9
+     "value": 10
     },
     {
      "name": "Marcus Thuram",
@@ -1755,18 +1755,18 @@
      "value": 3
     },
     {
+     "name": "Ricardo Mangas",
+     "club": "Monza",
+     "value": 3
+    },
+    {
+     "name": "Charles De Ketelaere",
+     "club": "Atalanta",
+     "value": 3
+    },
+    {
      "name": "Nicolò Cambiaghi",
      "club": "Bologna",
-     "value": 3
-    },
-    {
-     "name": "Matìas Soulè",
-     "club": "AS Roma",
-     "value": 3
-    },
-    {
-     "name": "Gustav Isaksen",
-     "club": "Lazio",
      "value": 3
     }
    ]
@@ -2952,7 +2952,7 @@
     {
      "name": "Dusan Vlahovic",
      "club": "Besiktas",
-     "value": 13
+     "value": 14
     },
     {
      "name": "Mohamed Salah",
@@ -3030,6 +3030,11 @@
      "value": 5
     },
     {
+     "name": "Oh Hyeon-Gyu",
+     "club": "Besiktas",
+     "value": 5
+    },
+    {
      "name": "Mohamed Bayo",
      "club": "Samsunspor",
      "value": 5
@@ -3038,11 +3043,6 @@
      "name": "Gennaro Borrelli",
      "club": "Caykur Rizespor",
      "value": 5
-    },
-    {
-     "name": "Milan Skriniar",
-     "club": "Fenerbahce",
-     "value": 4
     }
    ],
    "assists": [
@@ -3112,6 +3112,11 @@
      "value": 4
     },
     {
+     "name": "Orkun Kökçü",
+     "club": "Besiktas",
+     "value": 4
+    },
+    {
      "name": "Haris Hajradinovic",
      "club": "Kasimpasa",
      "value": 4
@@ -3139,11 +3144,6 @@
     {
      "name": "Emrecan Bulut",
      "club": "Caykur Rizespor",
-     "value": 3
-    },
-    {
-     "name": "Cláudio Winck",
-     "club": "Kasimpasa",
      "value": 3
     }
    ]
