@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T12:33:23.153Z",
+ "updatedAt": "2026-12-22T12:22:57.317Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -371,11 +371,11 @@
     "Liverpool",
     "Leeds United",
     "Brentford",
+    "Aston Villa",
     "Newcastle United",
     "Hull City",
     "Chelsea",
     "AFC Bournemouth",
-    "Aston Villa",
     "Tottenham Hotspur",
     "Nottingham Forest",
     "Everton",
@@ -408,6 +408,11 @@
      "value": 8
     },
     {
+     "name": "Alysson",
+     "club": "Aston Villa",
+     "value": 8
+    },
+    {
      "name": "Thierno Barry",
      "club": "Everton",
      "value": 7
@@ -428,6 +433,11 @@
      "value": 7
     },
     {
+     "name": "Morgan Rogers",
+     "club": "Chelsea",
+     "value": 6
+    },
+    {
      "name": "Pascal Gross",
      "club": "Brighton & Hove Albion",
      "value": 6
@@ -445,16 +455,6 @@
     {
      "name": "Kai Havertz",
      "club": "Arsenal",
-     "value": 6
-    },
-    {
-     "name": "Morgan Rogers",
-     "club": "Chelsea",
-     "value": 6
-    },
-    {
-     "name": "Alysson",
-     "club": "Aston Villa",
      "value": 6
     },
     {
@@ -490,6 +490,11 @@
    ],
    "assists": [
     {
+     "name": "Johan Manzambi",
+     "club": "Aston Villa",
+     "value": 7
+    },
+    {
      "name": "Florian Wirtz",
      "club": "Liverpool",
      "value": 6
@@ -510,11 +515,6 @@
      "value": 5
     },
     {
-     "name": "Josko Gvardiol",
-     "club": "Manchester City",
-     "value": 5
-    },
-    {
      "name": "John McGinn",
      "club": "Aston Villa",
      "value": 5
@@ -525,13 +525,13 @@
      "value": 5
     },
     {
-     "name": "Bradley Barcola",
-     "club": "Liverpool",
+     "name": "Josko Gvardiol",
+     "club": "Manchester City",
      "value": 5
     },
     {
-     "name": "Johan Manzambi",
-     "club": "Aston Villa",
+     "name": "Bradley Barcola",
+     "club": "Liverpool",
      "value": 5
     },
     {
@@ -960,9 +960,9 @@
     "Atlético Madrid",
     "Real Betis",
     "Sevilla",
+    "Athletic Club",
     "Villarreal",
     "Real Sociedad",
-    "Athletic Club",
     "Alavés",
     "Espanyol",
     "Rayo Vallecano",
@@ -1165,13 +1165,13 @@
      "value": 4
     },
     {
-     "name": "Pedri",
-     "club": "Barcelona",
+     "name": "Iñaki Williams",
+     "club": "Athletic Club",
      "value": 4
     },
     {
-     "name": "Iñaki Williams",
-     "club": "Athletic Club",
+     "name": "Pedri",
+     "club": "Barcelona",
      "value": 4
     },
     {
@@ -2928,9 +2928,9 @@
     "Besiktas",
     "Trabzonspor",
     "Amed SFK",
+    "Kocaelispor",
     "Fenerbahce",
     "Kasimpasa",
-    "Kocaelispor",
     "Istanbul Basaksehir",
     "Caykur Rizespor",
     "Goztepe",
@@ -3092,6 +3092,16 @@
      "value": 5
     },
     {
+     "name": "Berkan Kutlu",
+     "club": "Kocaelispor",
+     "value": 4
+    },
+    {
+     "name": "Mohamed Salah",
+     "club": "Trabzonspor",
+     "value": 4
+    },
+    {
      "name": "Gift Orban",
      "club": "Amed SFK",
      "value": 4
@@ -3099,11 +3109,6 @@
     {
      "name": "Dia Saba",
      "club": "Amed SFK",
-     "value": 4
-    },
-    {
-     "name": "Mohamed Salah",
-     "club": "Trabzonspor",
      "value": 4
     },
     {
@@ -3138,11 +3143,6 @@
     },
     {
      "name": "Ibrahim Olawoyin",
-     "club": "Caykur Rizespor",
-     "value": 3
-    },
-    {
-     "name": "Emrecan Bulut",
      "club": "Caykur Rizespor",
      "value": 3
     }
