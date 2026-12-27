@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-26T11:24:54.737Z",
+ "updatedAt": "2026-12-27T11:33:19.419Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -369,37 +369,37 @@
     "Manchester City",
     "Brighton & Hove Albion",
     "Liverpool",
+    "Aston Villa",
     "Leeds United",
     "Brentford",
-    "Aston Villa",
-    "Newcastle United",
     "Hull City",
+    "Newcastle United",
     "Chelsea",
-    "AFC Bournemouth",
     "Tottenham Hotspur",
+    "AFC Bournemouth",
     "Nottingham Forest",
     "Everton",
-    "Coventry City",
     "Sunderland",
+    "Coventry City",
     "Fulham",
-    "Crystal Palace",
     "Ipswich Town",
+    "Crystal Palace",
     "Manchester United"
    ],
    "scorers": [
     {
      "name": "Erling Haaland",
      "club": "Manchester City",
-     "value": 15
-    },
-    {
-     "name": "Dominic Calvert-Lewin",
-     "club": "Leeds United",
-     "value": 9
+     "value": 16
     },
     {
      "name": "Nicolas Jackson",
      "club": "Aston Villa",
+     "value": 10
+    },
+    {
+     "name": "Dominic Calvert-Lewin",
+     "club": "Leeds United",
      "value": 9
     },
     {
@@ -418,13 +418,13 @@
      "value": 7
     },
     {
-     "name": "Bruno Fernandes",
-     "club": "Manchester United",
+     "name": "Alexander Isak",
+     "club": "Liverpool",
      "value": 7
     },
     {
-     "name": "Alexander Isak",
-     "club": "Liverpool",
+     "name": "Bruno Fernandes",
+     "club": "Manchester United",
      "value": 7
     },
     {
@@ -433,18 +433,8 @@
      "value": 7
     },
     {
-     "name": "Morgan Rogers",
-     "club": "Chelsea",
-     "value": 6
-    },
-    {
      "name": "Pascal Gross",
      "club": "Brighton & Hove Albion",
-     "value": 6
-    },
-    {
-     "name": "Evanilson",
-     "club": "AFC Bournemouth",
      "value": 6
     },
     {
@@ -453,9 +443,29 @@
      "value": 6
     },
     {
+     "name": "Evanilson",
+     "club": "AFC Bournemouth",
+     "value": 6
+    },
+    {
+     "name": "Morgan Rogers",
+     "club": "Chelsea",
+     "value": 6
+    },
+    {
      "name": "Kai Havertz",
      "club": "Arsenal",
      "value": 6
+    },
+    {
+     "name": "Keane Lewis-Potter",
+     "club": "Brentford",
+     "value": 5
+    },
+    {
+     "name": "Charalambos Kostoulas",
+     "club": "Brighton & Hove Albion",
+     "value": 5
     },
     {
      "name": "Martin Ødegaard",
@@ -468,11 +478,6 @@
      "value": 5
     },
     {
-     "name": "Keane Lewis-Potter",
-     "club": "Brentford",
-     "value": 5
-    },
-    {
      "name": "Liam Delap",
      "club": "Nottingham Forest",
      "value": 5
@@ -481,22 +486,27 @@
      "name": "Rayan Cherki",
      "club": "Manchester City",
      "value": 5
-    },
-    {
-     "name": "Jean-Philippe Mateta",
-     "club": "Crystal Palace",
-     "value": 5
     }
    ],
    "assists": [
     {
      "name": "Johan Manzambi",
      "club": "Aston Villa",
-     "value": 7
+     "value": 8
+    },
+    {
+     "name": "Maxim De Cuyper",
+     "club": "Brighton & Hove Albion",
+     "value": 6
     },
     {
      "name": "Florian Wirtz",
      "club": "Liverpool",
+     "value": 6
+    },
+    {
+     "name": "Josko Gvardiol",
+     "club": "Manchester City",
      "value": 6
     },
     {
@@ -510,11 +520,6 @@
      "value": 5
     },
     {
-     "name": "Maxim De Cuyper",
-     "club": "Brighton & Hove Albion",
-     "value": 5
-    },
-    {
      "name": "John McGinn",
      "club": "Aston Villa",
      "value": 5
@@ -522,11 +527,6 @@
     {
      "name": "Pedro Neto",
      "club": "Chelsea",
-     "value": 5
-    },
-    {
-     "name": "Josko Gvardiol",
-     "club": "Manchester City",
      "value": 5
     },
     {
@@ -550,27 +550,12 @@
      "value": 4
     },
     {
-     "name": "Morgan Gibbs-White",
-     "club": "Nottingham Forest",
-     "value": 4
-    },
-    {
-     "name": "Bruno Fernandes",
-     "club": "Manchester United",
-     "value": 4
-    },
-    {
      "name": "Trai Hume",
      "club": "Sunderland",
      "value": 4
     },
     {
      "name": "Mohammed Kudus",
-     "club": "Tottenham Hotspur",
-     "value": 4
-    },
-    {
-     "name": "Andy Robertson",
      "club": "Tottenham Hotspur",
      "value": 4
     },
@@ -582,6 +567,21 @@
     {
      "name": "Jacob Murphy",
      "club": "Newcastle United",
+     "value": 4
+    },
+    {
+     "name": "Morgan Gibbs-White",
+     "club": "Nottingham Forest",
+     "value": 4
+    },
+    {
+     "name": "Bruno Fernandes",
+     "club": "Manchester United",
+     "value": 4
+    },
+    {
+     "name": "Andy Robertson",
+     "club": "Tottenham Hotspur",
      "value": 4
     },
     {
