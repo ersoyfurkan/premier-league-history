@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T11:33:19.419Z",
+ "updatedAt": "2026-12-28T13:51:41.066Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -372,19 +372,19 @@
     "Aston Villa",
     "Leeds United",
     "Brentford",
+    "Chelsea",
     "Hull City",
     "Newcastle United",
-    "Chelsea",
     "Tottenham Hotspur",
     "AFC Bournemouth",
     "Nottingham Forest",
     "Everton",
     "Sunderland",
     "Coventry City",
+    "Manchester United",
     "Fulham",
-    "Ipswich Town",
     "Crystal Palace",
-    "Manchester United"
+    "Ipswich Town"
    ],
    "scorers": [
     {
@@ -413,13 +413,18 @@
      "value": 8
     },
     {
+     "name": "João Pedro",
+     "club": "Chelsea",
+     "value": 8
+    },
+    {
      "name": "Thierno Barry",
      "club": "Everton",
      "value": 7
     },
     {
-     "name": "Alexander Isak",
-     "club": "Liverpool",
+     "name": "Kai Havertz",
+     "club": "Arsenal",
      "value": 7
     },
     {
@@ -428,9 +433,19 @@
      "value": 7
     },
     {
+     "name": "Alexander Isak",
+     "club": "Liverpool",
+     "value": 7
+    },
+    {
      "name": "Oliver McBurnie",
      "club": "Hull City",
      "value": 7
+    },
+    {
+     "name": "Morgan Rogers",
+     "club": "Chelsea",
+     "value": 6
     },
     {
      "name": "Pascal Gross",
@@ -448,14 +463,14 @@
      "value": 6
     },
     {
-     "name": "Morgan Rogers",
-     "club": "Chelsea",
-     "value": 6
+     "name": "Martin Ødegaard",
+     "club": "Arsenal",
+     "value": 5
     },
     {
-     "name": "Kai Havertz",
-     "club": "Arsenal",
-     "value": 6
+     "name": "Bryan Mbeumo",
+     "club": "Manchester United",
+     "value": 5
     },
     {
      "name": "Keane Lewis-Potter",
@@ -468,23 +483,8 @@
      "value": 5
     },
     {
-     "name": "Martin Ødegaard",
-     "club": "Arsenal",
-     "value": 5
-    },
-    {
-     "name": "Bryan Mbeumo",
-     "club": "Manchester United",
-     "value": 5
-    },
-    {
      "name": "Liam Delap",
      "club": "Nottingham Forest",
-     "value": 5
-    },
-    {
-     "name": "Rayan Cherki",
-     "club": "Manchester City",
      "value": 5
     }
    ],
@@ -530,6 +530,11 @@
      "value": 5
     },
     {
+     "name": "Bruno Fernandes",
+     "club": "Manchester United",
+     "value": 5
+    },
+    {
      "name": "Bradley Barcola",
      "club": "Liverpool",
      "value": 5
@@ -545,8 +550,23 @@
      "value": 4
     },
     {
+     "name": "Daichi Kamada",
+     "club": "Crystal Palace",
+     "value": 4
+    },
+    {
+     "name": "Cole Palmer",
+     "club": "Chelsea",
+     "value": 4
+    },
+    {
      "name": "Diego Gómez",
      "club": "Brighton & Hove Albion",
+     "value": 4
+    },
+    {
+     "name": "Morgan Gibbs-White",
+     "club": "Nottingham Forest",
      "value": 4
     },
     {
@@ -568,26 +588,6 @@
      "name": "Jacob Murphy",
      "club": "Newcastle United",
      "value": 4
-    },
-    {
-     "name": "Morgan Gibbs-White",
-     "club": "Nottingham Forest",
-     "value": 4
-    },
-    {
-     "name": "Bruno Fernandes",
-     "club": "Manchester United",
-     "value": 4
-    },
-    {
-     "name": "Andy Robertson",
-     "club": "Tottenham Hotspur",
-     "value": 4
-    },
-    {
-     "name": "Harvey Barnes",
-     "club": "Newcastle United",
-     "value": 3
     }
    ]
   },
