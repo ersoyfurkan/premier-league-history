@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T13:16:41.736Z",
+ "updatedAt": "2026-12-30T12:30:34.200Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -368,17 +368,17 @@
     "Arsenal",
     "Manchester City",
     "Brighton & Hove Albion",
+    "Leeds United",
     "Liverpool",
     "Aston Villa",
-    "Leeds United",
     "Brentford",
     "Chelsea",
-    "Hull City",
     "Newcastle United",
+    "Hull City",
     "Tottenham Hotspur",
     "AFC Bournemouth",
-    "Nottingham Forest",
     "Everton",
+    "Nottingham Forest",
     "Sunderland",
     "Coventry City",
     "Manchester United",
@@ -393,14 +393,14 @@
      "value": 16
     },
     {
-     "name": "Nicolas Jackson",
-     "club": "Aston Villa",
+     "name": "Dominic Calvert-Lewin",
+     "club": "Leeds United",
      "value": 10
     },
     {
-     "name": "Dominic Calvert-Lewin",
-     "club": "Leeds United",
-     "value": 9
+     "name": "Nicolas Jackson",
+     "club": "Aston Villa",
+     "value": 10
     },
     {
      "name": "Harvey Barnes",
@@ -443,13 +443,18 @@
      "value": 7
     },
     {
-     "name": "Morgan Rogers",
-     "club": "Chelsea",
+     "name": "Pascal Gross",
+     "club": "Brighton & Hove Albion",
      "value": 6
     },
     {
-     "name": "Pascal Gross",
+     "name": "Charalambos Kostoulas",
      "club": "Brighton & Hove Albion",
+     "value": 6
+    },
+    {
+     "name": "Morgan Rogers",
+     "club": "Chelsea",
      "value": 6
     },
     {
@@ -475,11 +480,6 @@
     {
      "name": "Keane Lewis-Potter",
      "club": "Brentford",
-     "value": 5
-    },
-    {
-     "name": "Charalambos Kostoulas",
-     "club": "Brighton & Hove Albion",
      "value": 5
     },
     {
@@ -515,6 +515,11 @@
      "value": 6
     },
     {
+     "name": "Pascal Gross",
+     "club": "Brighton & Hove Albion",
+     "value": 5
+    },
+    {
      "name": "Evanilson",
      "club": "AFC Bournemouth",
      "value": 5
@@ -545,7 +550,7 @@
      "value": 5
     },
     {
-     "name": "Pascal Gross",
+     "name": "Diego Gómez",
      "club": "Brighton & Hove Albion",
      "value": 4
     },
@@ -557,11 +562,6 @@
     {
      "name": "Cole Palmer",
      "club": "Chelsea",
-     "value": 4
-    },
-    {
-     "name": "Diego Gómez",
-     "club": "Brighton & Hove Albion",
      "value": 4
     },
     {
@@ -580,13 +580,13 @@
      "value": 4
     },
     {
-     "name": "Jaidon Anthony",
-     "club": "Brentford",
+     "name": "Andy Robertson",
+     "club": "Tottenham Hotspur",
      "value": 4
     },
     {
-     "name": "Jacob Murphy",
-     "club": "Newcastle United",
+     "name": "Jaidon Anthony",
+     "club": "Brentford",
      "value": 4
     }
    ]
