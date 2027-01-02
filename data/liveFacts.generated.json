@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T13:22:21.790Z",
+ "updatedAt": "2027-01-02T11:55:29.296Z",
  "comps": {
   "pl": {
    "seasons": [
@@ -368,8 +368,8 @@
     "Arsenal",
     "Manchester City",
     "Brighton & Hove Albion",
-    "Liverpool",
     "Leeds United",
+    "Liverpool",
     "Brentford",
     "Chelsea",
     "Aston Villa",
@@ -393,13 +393,13 @@
      "value": 16
     },
     {
-     "name": "Harvey Barnes",
-     "club": "Newcastle United",
-     "value": 10
-    },
-    {
      "name": "Dominic Calvert-Lewin",
      "club": "Leeds United",
+     "value": 11
+    },
+    {
+     "name": "Harvey Barnes",
+     "club": "Newcastle United",
      "value": 10
     },
     {
@@ -423,13 +423,13 @@
      "value": 8
     },
     {
-     "name": "Morgan Rogers",
-     "club": "Chelsea",
+     "name": "Thierno Barry",
+     "club": "Everton",
      "value": 7
     },
     {
-     "name": "Thierno Barry",
-     "club": "Everton",
+     "name": "Morgan Rogers",
+     "club": "Chelsea",
      "value": 7
     },
     {
